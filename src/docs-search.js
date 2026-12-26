@@ -1,0 +1,1 @@
+(function(){const input=document.getElementById("docs-search");const nav=document.getElementById("docs-nav");if(!input||!nav)return;const links=[...nav.querySelectorAll("a")];input.addEventListener("input",function(){const q=input.value.trim().toLowerCase();links.forEach(link=>{link.hidden=!link.textContent.toLowerCase().includes(q)})})})();
