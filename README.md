@@ -16,7 +16,7 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 
 - CSS custom properties for color, typography, spacing, borders, and elevation
 - Responsive layout foundations and reusable component classes
-- Examples for buttons, cards, forms, and navigation
+- Examples for buttons, cards, forms, navigation, feedback, data display, and disclosure patterns
 - Responsive landing page and dashboard starters
 - Accessibility and contribution guidance
 
@@ -44,6 +44,10 @@ For a local web server, run `python -m http.server 8000` from the repository roo
 ## Project status
 
 **Early-stage demo (0.1.x).** APIs and class names may evolve. The examples are starter material, not a production-tested component framework. Validate accessibility, browser support, and real interactions in your own product before shipping.
+
+## Quality checks
+
+Run `python scripts/validate_site.py` to check local HTML links, anchors, and duplicate IDs. See [quality checks](documentation/quality-checks.md) for scope and limitations.
 
 ## Contributing
 
