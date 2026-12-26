@@ -27,21 +27,27 @@ function makeAuto(parent,name,vertical=false){
 async function addTokens(){
   const specs=[
     ["OpenDesign Kit · Color","COLOR",[
-      ["color/brand/primary",P.primary,["FRAME_FILL","SHAPE_FILL"]],\n      ["color/brand/primary-subtle",P.primarySoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/brand/primary",P.primary,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/brand/primary-subtle",P.primarySoft,["FRAME_FILL","SHAPE_FILL"]],
       ["color/text/primary",P.ink,["TEXT_FILL"]],
       ["color/text/secondary",P.muted,["TEXT_FILL"]],
       ["color/border/default",P.line,["STROKE_COLOR"]],
       ["color/surface/canvas",P.canvas,["FRAME_FILL","SHAPE_FILL"]],
       ["color/surface/default",P.white,["FRAME_FILL","SHAPE_FILL"]],
-      ["color/status/success",P.success,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/success-subtle",P.successSoft,["FRAME_FILL","SHAPE_FILL"]],
-      ["color/status/warning",P.warning,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/warning-subtle",P.warningSoft,["FRAME_FILL","SHAPE_FILL"]],
-      ["color/status/danger",P.danger,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/danger-subtle",P.dangerSoft,["FRAME_FILL","SHAPE_FILL"]],
-      ["color/status/info",P.info,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/info-subtle",P.infoSoft,["FRAME_FILL","SHAPE_FILL"]]
+      ["color/status/success",P.success,["TEXT_FILL","SHAPE_FILL"]],
+      ["color/status/success-subtle",P.successSoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/status/warning",P.warning,["TEXT_FILL","SHAPE_FILL"]],
+      ["color/status/warning-subtle",P.warningSoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/status/danger",P.danger,["TEXT_FILL","SHAPE_FILL"]],
+      ["color/status/danger-subtle",P.dangerSoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/status/info",P.info,["TEXT_FILL","SHAPE_FILL"]],
+      ["color/status/info-subtle",P.infoSoft,["FRAME_FILL","SHAPE_FILL"]]
     ]],
     ["OpenDesign Kit · Spacing","FLOAT",[0,4,8,12,16,20,24,32,40,48,64].map(n=>["space/"+n,n,["GAP"]])],
     ["OpenDesign Kit · Radius","FLOAT",[4,8,12,16,24,999].map(n=>["radius/"+(n===999?"pill":n),n,["CORNER_RADIUS"]])]
   ];
-  const byHex={};\n  for(const [name,type,items] of specs){
+  const byHex={};
+  for(const [name,type,items] of specs){
     let collection=(await figma.variables.getLocalVariableCollectionsAsync()).find(c=>c.name===name);
     if(!collection)collection=figma.variables.createVariableCollection(name);
     const existing=await figma.variables.getLocalVariablesAsync(type);
@@ -49,9 +55,13 @@ async function addTokens(){
       let variable=existing.find(v=>v.name===token&&v.variableCollectionId===collection.id);
       if(!variable)variable=figma.variables.createVariable(token,collection,type);
       variable.scopes=scopes;
-      variable.setValueForMode(collection.defaultModeId,type==="COLOR"?{...rgb(value),a:1}:value);\n      if(type==="COLOR")byHex[value]=variable;
+      variable.setValueForMode(collection.defaultModeId,type==="COLOR"?{...rgb(value),a:1}:value);
+      if(type==="COLOR")byHex[value]=variable;
     }
   }
+  const styles=[["Display",32,"Bold"],["Heading/L",24,"Bold"],["Heading/M",18,"Semi Bold"],["Body",14,"Regular"],["Label",12,"Semi Bold"],["Caption",11,"Regular"]];
+  for(const [name,size,weight] of styles){let style=figma.getLocalTextStyles().find(x=>x.name==="ODK / "+name);if(!style)style=figma.createTextStyle();style.name="ODK / "+name;style.fontName={family:"Inter",style:weight};style.fontSize=size;}
+  return byHex;
 }
 const families=[
   ["Button","Primary action","Save changes",P.primary,"#FFFFFF"],
