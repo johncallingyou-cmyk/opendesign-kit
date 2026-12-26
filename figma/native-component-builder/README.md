@@ -22,7 +22,7 @@ The plugin only rebuilds pages whose names start with the exact generated page n
 
 - This is a local development plugin. It does not silently edit a Figma file or publish a library from GitHub.
 - The generated Button, Badge and Text field sets are native Figma component sets with Auto Layout. The SVG boards elsewhere in this repo remain reference sheets.
-- The plugin needs to be run in Figma Design (desktop) by someone with edit access to the destination file.
+- The plugin needs to be run in Figma Design (desktop) by someone with edit access to the destination file. The manifest uses a local development placeholder ID; when creating/publishing a registered Figma plugin, replace it with the ID Figma assigns.
 - Components are intentionally a foundation. Add more patterns using the same token and naming conventions; avoid generating every possible content permutation as a variant.
 - Figma API support and layout behaviour can change; test in a duplicate/design-system file before publishing to a shared team library.
 
