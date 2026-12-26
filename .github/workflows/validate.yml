@@ -25,4 +25,4 @@ jobs:
         with:
           node-version: "22"
       - name: Check Figma plugin JavaScript syntax
-        run: node --check figma/native-component-builder/code.js
+        run: node --check figma/native-component-builder/code.js && node --check src/components.js
