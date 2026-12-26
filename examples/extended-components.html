@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A practical, code-aligned UI component catalogue for Figma designers and frontend developers.">
 <meta name="color-scheme" content="light dark"><title>Complete component library — OpenDesign Kit</title>
-<link rel="stylesheet" href="../src/design-tokens.css"><link rel="stylesheet" href="../src/styles.css"><script defer src="../src/theme.js"></script>
+<link rel="stylesheet" href="../src/design-tokens.css"><link rel="stylesheet" href="../src/styles.css"><link rel="stylesheet" href="../src/components.css"><script defer src="../src/theme.js"></script>
 <style>
 .catalog-hero{padding:56px 0 28px}.catalog-hero h1{max-width:850px}.catalog-hero .lead{max-width:760px}
 .catalog-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
@@ -112,4 +112,5 @@ document.querySelectorAll('.demo-inline[role=group] button[aria-pressed]').forEa
 })();
 </script>
 <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+<script type="module">import * as OpenDesignKit from "../src/components.js"; window.OpenDesignKit = OpenDesignKit;</script>
 </body></html>

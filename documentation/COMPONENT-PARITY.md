@@ -71,4 +71,17 @@ OpenDesign Kit maintains one component contract across design and implementation
 - WAI-ARIA Authoring Practices: https://www.w3.org/WAI/ARIA/apg/patterns/
 
 This is a curated, product-useful baseline, not a claim to include every component ever published on the internet. Platform-specific system UI, niche enterprise widgets and highly specialized domain components should be added when a real use case requires them.
-\n\n## Native Figma generation\n\nThe repository includes a local Figma plugin at [figma/native-component-builder](../figma/native-component-builder/README.md). It creates native Figma Variables and Auto Layout component sets for Buttons, Badges and Text fields. The generator is the initial native component foundation; the broader component catalogue remains the coverage and interaction reference. The developer token export is [src/design-tokens.css](../src/design-tokens.css).\n
+
+
+## Native Figma generation
+
+The native Figma library is available at [OpenDesign Kit — Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf). The repository also includes an optional local generator at [figma/native-component-builder](../figma/native-component-builder/README.md). The developer token export is [src/design-tokens.css](../src/design-tokens.css).
+
+
+## Implemented native library
+
+- [OpenDesign Kit — Figma Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf) is the editable native Figma file. It contains the Foundations page (semantic color specimens, typography ramp, spacing and radius), Components page (Button, Badge, Text field, Checkbox, Switch, Avatar, Alert, Progress), and Patterns page (Tabs, Menu item, Pagination item, Accordion, Dialog action footer, Drawer/bottom sheet, Data table row, Skeleton, Toast, Empty state).
+- The Figma file is on a Starter plan, which limits this file to three pages and one mode per variable collection. The Foundations, Components and Patterns pages fit within that limit.
+- The matching framework-free developer API is in [src/components.js](../src/components.js) and [src/components.css](../src/components.css), with usage guidance in [DEVELOPER-COMPONENTS.md](DEVELOPER-COMPONENTS.md).
+- The Figma library uses native Variables and component sets; component sets are named to match developer exports.
+- Code Connect records are not yet attached; Figma MCP's Starter-plan tool-call limit was reached before those mappings could be written.
