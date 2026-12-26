@@ -72,6 +72,8 @@ opendesign-kit/
 │   └── navigation/
 ├── documentation/          # Project and authoring guides
 ├── examples/               # Homepage and live component showcase
+├── scripts/validate_site.py # Local HTML link and anchor smoke test
+├── .github/workflows/       # Automated validation workflow
 ├── src/styles.css          # Tokens and shared styles
 └── templates/               # Responsive page starters
     ├── landing-page/
