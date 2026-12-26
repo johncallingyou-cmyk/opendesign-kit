@@ -1,0 +1,73 @@
+# Figma ↔ Developer Component Parity
+
+OpenDesign Kit maintains one component contract across design and implementation. The Figma library is the visual source of truth for appearance and variants; the code library is the behavioural source of truth for semantics, keyboard support and runtime behaviour. Neither side is considered complete when the other is missing.
+
+## Component coverage
+
+| Category | Component | Figma asset specification | Developer implementation |
+|---|---|---|---|
+| Actions | Button | Type: primary/secondary/tertiary/destructive; size: sm/md/lg; icon-only; states: default/hover/focus/pressed/disabled/loading | Semantic `button` or link; disabled and busy semantics |
+| Actions | Button group / segmented control | Horizontal and compact; selected state; wrapping rules | Group semantics; `aria-pressed` or tab semantics as appropriate |
+| Actions | Icon button / FAB | Icon, hit-area, tooltip, placement | Accessible name; minimum touch target; tooltip optional |
+| Inputs | Text field / search / textarea | Label, placeholder, helper, error, success, disabled, read-only | Label association, native input, validation and live error text |
+| Inputs | Select / combobox | Closed, open, selected, disabled, error; option density | Native select/datalist where suitable; custom combobox only when needed |
+| Inputs | Checkbox / radio group | Checked, unchecked, mixed, focus, disabled, error | Native controls and fieldset/legend |
+| Inputs | Switch / toggle | On/off, focus, disabled, label placement | Checkbox with switch semantics |
+| Inputs | Number field / stepper | Min/max, increment/decrement, disabled | Numeric input; bounded step actions |
+| Inputs | Slider / range | Track, thumb, min/max, ticks, value label | Native range with accessible name and output |
+| Inputs | Date / time picker | Calendar, selected date, range, time field, mobile/native variant | Native date/time by default; custom calendar only with full keyboard model |
+| Inputs | File upload / drop zone | Empty, drag-over, selected, error, progress | File input, drag/drop, size/type validation |
+| Inputs | Chips / tags | Default, selected, removable, disabled | Buttons or list items with clear remove labels |
+| Navigation | Breadcrumbs | Current, linked, truncated | Navigation landmark and ordered list |
+| Navigation | Tabs | Selected, hover, focus, disabled; horizontal/scrollable | Tablist, tabs, panels, arrow-key support |
+| Navigation | Pagination | Current, previous/next, disabled, compact | Navigation landmark, current page and real links/actions |
+| Navigation | Menu / dropdown menu | Trigger, open, item, separator, destructive, disabled | Button trigger, menu keyboard model and dismissal |
+| Overlays | Dialog / alert dialog | Sizes, header/body/footer, confirmation/destructive | Native dialog or accessible dialog pattern; focus management |
+| Overlays | Drawer / bottom sheet | Left/right/bottom, mobile full-height, drag handle, scrim | Modal/non-modal semantics, focus and escape handling |
+| Overlays | Popover / tooltip | Placement, trigger, open, dismiss | Keyboard and pointer behaviour; tooltip is non-interactive |
+| Disclosure | Accordion | Single/multiple open, disabled, icon placement | Details/summary or APG-compliant disclosure |
+| Data | Table | Header, sortable, selected, density, empty/loading | Table semantics, sort buttons, responsive overflow |
+| Data | List / list item | Leading/trailing content, selectable, interactive | Lists and buttons/links with correct semantics |
+| Data | Progress / meter | Determinate/indeterminate, size, label, thresholds | Progressbar/meter semantics and value text |
+| Data | Skeleton | Text, avatar, card, table rows | Decorative loading placeholders; announce loading status separately |
+| Data | Carousel / scroller | Slides, controls, pagination, mobile swipe | Buttons, labels, focusable slides, reduced-motion handling |
+| Feedback | Badge / status | Neutral/success/warning/danger/info | Text status; do not rely on colour alone |
+| Feedback | Alert / banner | Severity, inline/page, dismissible | Alert/status role based on urgency |
+| Feedback | Toast / snackbar | Success/info/error, action, duration | Live region; pause/dismiss policy |
+| Feedback | Empty state | No data, no results, error, first-use | Helpful explanation and next action |
+| Feedback | Loading / spinner | Inline, button, page; size | Accessible loading label and reduced motion |
+| People | Avatar / avatar group | Image, initials, fallback, presence, overflow | Alt/fallback, group label and presence text |
+| People | Rating | Read-only and interactive, half-step if needed | Accessible radio group or labelled output |
+
+## Responsive contracts
+
+- Desktop: roomy layouts, inline form fields where space supports scanning, full data table and side navigation.
+- Tablet: reduce columns and gutters; preserve control size and reading order.
+- Mobile: stack forms, use full-width primary actions when helpful, use bottom sheets for suitable modal tasks, allow horizontal table scrolling with a visible affordance, and make tab/navigation overflow deliberate.
+- Touch targets: aim for at least 44 × 44 CSS px for primary touch controls.
+- Never solve mobile by merely shrinking desktop components.
+
+## Component definition of done
+
+1. Figma main component exists with named, independent properties (type, size, state, icon, density, responsive mode).
+2. Variants include all meaningful states; do not create a variant for every arbitrary content value.
+3. Component has usage guidance, anatomy, spacing and accessibility notes.
+4. Coded counterpart exists and uses semantic HTML; JavaScript is only added where native browser behaviour is insufficient.
+5. Keyboard, focus, screen-reader name/state, error and disabled behaviours are defined.
+6. Desktop, tablet and mobile examples are documented.
+7. Figma and code use the same token names and component terminology.
+8. A parity row links to the corresponding Figma source and code/demo.
+
+## Source references
+
+- Figma libraries, components and variables: https://help.figma.com/hc/en-us/articles/360041051154-Guide-to-libraries-in-Figma
+- Figma variants and component sets: https://help.figma.com/hc/en-us/articles/39636737843735-Components-collection-Variants-and-component-set-fundamentals
+- Fluent 2 Figma-to-code UI kits: https://fluent2.microsoft.design/get-started/design
+- Material Design components: https://m3.material.io/components
+- Carbon components: https://carbondesignsystem.com/components/overview/
+- Adobe Spectrum Web Components: https://opensource.adobe.com/spectrum-web-components/
+- Atlassian components: https://atlassian.design/components
+- Radix primitives: https://www.radix-ui.com/primitives/docs/components
+- WAI-ARIA Authoring Practices: https://www.w3.org/WAI/ARIA/apg/patterns/
+
+This is a curated, product-useful baseline, not a claim to include every component ever published on the internet. Platform-specific system UI, niche enterprise widgets and highly specialized domain components should be added when a real use case requires them.
