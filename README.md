@@ -2,38 +2,52 @@
 
 A lightweight, open-source starter library of reusable interface patterns, design tokens, and responsive HTML/CSS examples.
 
-OpenDesign Kit is currently an early-stage project. Its goal is to make practical, accessible UI foundations easier to reuse and adapt across digital products.
+OpenDesign Kit is an early-stage project for exploring practical, accessible UI foundations that can be reused and adapted across digital products.
 
-## Explore
+## Explore the project
 
 - **Live demo:** https://johncallingyou-cmyk.github.io/opendesign-kit/examples/
-- **Getting started:** [Documentation](documentation/getting-started.md)
-- **Components:** [Buttons](components/buttons/README.md) · [Cards](components/cards/README.md) · [Forms](components/forms/README.md) · [Navigation](components/navigation/README.md)
+- **Getting started:** [Set up and use the library](documentation/getting-started.md)
+- **Component showcase:** [View live examples](examples/components.html)
+- **Component authoring:** [Add a reusable pattern](documentation/component-authoring.md)
+- **Contributing:** [How to contribute](CONTRIBUTING.md)
 
 ## What's included
 
 - CSS custom properties for color, typography, spacing, borders, and elevation
 - Responsive layout foundations and reusable component classes
-- Starter examples for buttons, cards, forms, and navigation
-- Accessibility guidance for focus visibility, labels, and reduced motion
-- Contribution guidelines and an MIT license
+- Examples for buttons, cards, forms, and navigation
+- Responsive landing page and dashboard starters
+- Accessibility and contribution guidance
 
 ## Quick start
 
-1. Clone or download this repository.
-2. Open `examples/index.html` in a browser.
-3. Explore and customize `src/styles.css`.
-4. Use the component notes in `components/` as a starting point.
+Clone or download the repository:
 
-No build step or package installation is required for the current HTML/CSS demo.
+```bash
+git clone https://github.com/johncallingyou-cmyk/opendesign-kit.git
+cd opendesign-kit
+```
+
+Open `examples/index.html` in a browser. No package installation, build step, or framework is required for the current static HTML/CSS examples.
+
+For a local web server, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/examples/`.
+
+## Project structure
+
+- `src/styles.css` — design tokens and shared styles
+- `components/` — component usage notes
+- `documentation/` — setup and authoring guides
+- `examples/` — homepage and component showcase
+- `templates/` — responsive page starters
 
 ## Project status
 
-**Early-stage demo (0.1.x).** APIs and class names may evolve. Contributions, issues, and practical feedback are welcome.
+**Early-stage demo (0.1.x).** APIs and class names may evolve. The examples are starter material, not a production-tested component framework. Validate accessibility, browser support, and real interactions in your own product before shipping.
 
 ## Contributing
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+Issues, feedback, documentation improvements, and focused pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a substantial change.
 
 ## License
 
