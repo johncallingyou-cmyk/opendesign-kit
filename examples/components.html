@@ -16,6 +16,10 @@
       <a href="#cards">Cards</a>
       <a href="#forms">Forms</a>
       <a href="#navigation">Navigation</a>
+      <a href="#badges">Badges</a>
+      <a href="#alerts">Alerts</a>
+      <a href="#accordions">Accordions</a>
+      <a href="#tooltips">Tooltips</a>
     </nav>
   </header>
   <main class="container">
@@ -89,6 +93,75 @@
   &lt;label for="email"&gt;Email address&lt;/label&gt;
   &lt;input id="email" name="email" type="email" required&gt;
 &lt;/div&gt;</code></pre>
+    </section>
+
+
+    <section class="demo-section" id="badges" aria-labelledby="badges-title">
+      <h2 id="badges-title">Badges & status labels</h2>
+      <p>Use short labels to communicate a state or category. Pair color with text so meaning is never conveyed by color alone.</p>
+      <div class="demo-row">
+        <span class="badge badge-neutral">Draft</span>
+        <span class="badge badge-success">Published</span>
+        <span class="badge badge-warning">In review</span>
+        <span class="badge badge-danger">Blocked</span>
+        <span class="badge badge-info">New</span>
+      </div>
+      <pre class="component-code"><code>&lt;span class="badge badge-success"&gt;Published&lt;/span&gt;
+&lt;span class="badge badge-warning"&gt;In review&lt;/span&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="alerts" aria-labelledby="alerts-title">
+      <h2 id="alerts-title">Alerts & feedback</h2>
+      <p>Keep messages concise, explain what happened, and include a next step when the user needs to act.</p>
+      <div class="alert-stack">
+        <div class="alert alert-info" role="status"><strong>Heads up</strong><span>Your workspace is ready to customize.</span></div>
+        <div class="alert alert-success" role="status"><strong>Changes saved</strong><span>Your preferences have been updated locally in this example.</span></div>
+        <div class="alert alert-warning" role="status"><strong>Review required</strong><span>Check the highlighted details before continuing.</span></div>
+        <div class="alert alert-danger" role="alert"><strong>Something went wrong</strong><span>Try again, or contact your administrator if the issue continues.</span></div>
+      </div>
+      <pre class="component-code"><code>&lt;div class="alert alert-info" role="status"&gt;
+  &lt;strong&gt;Heads up&lt;/strong&gt;
+  &lt;span&gt;A short, useful message.&lt;/span&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="accordions" aria-labelledby="accordions-title">
+      <h2 id="accordions-title">Accordions</h2>
+      <p>Native disclosure elements provide keyboard-operable expandable content without JavaScript.</p>
+      <div class="accordion-list">
+        <details class="accordion" open>
+          <summary>What is included in the kit?</summary>
+          <p>Reusable HTML and CSS patterns, design tokens, documentation, and responsive page templates.</p>
+        </details>
+        <details class="accordion">
+          <summary>Can I use the components in a commercial project?</summary>
+          <p>Yes. The project is distributed under the MIT License. Keep the license notice with redistributed copies.</p>
+        </details>
+        <details class="accordion">
+          <summary>Do these examples need a framework?</summary>
+          <p>No. The examples use plain HTML and CSS. Some patterns may need your own application logic when adapted for production.</p>
+        </details>
+      </div>
+      <pre class="component-code"><code>&lt;details class="accordion"&gt;
+  &lt;summary&gt;Question goes here&lt;/summary&gt;
+  &lt;p&gt;Answer content goes here.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="tooltips" aria-labelledby="tooltips-title">
+      <h2 id="tooltips-title">Tooltips</h2>
+      <p>Use supplementary hints sparingly. The example reveals on hover and keyboard focus; essential instructions should remain visible in the page.</p>
+      <div class="demo-row">
+        <span class="tooltip-wrap">
+          <button class="button button-secondary" type="button" aria-describedby="tooltip-help">Hover or focus me</button>
+          <span class="tooltip-bubble" role="tooltip" id="tooltip-help">A short supporting hint.</span>
+        </span>
+        <span class="field-hint">Try using the Tab key to focus the button.</span>
+      </div>
+      <pre class="component-code"><code>&lt;span class="tooltip-wrap"&gt;
+  &lt;button type="button" aria-describedby="tip"&gt;More info&lt;/button&gt;
+  &lt;span role="tooltip" id="tip"&gt;Helpful context.&lt;/span&gt;
+&lt;/span&gt;</code></pre>
     </section>
 
     <section class="demo-section" id="navigation" aria-labelledby="navigation-title">
