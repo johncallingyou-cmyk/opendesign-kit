@@ -1,0 +1,40 @@
+/* OpenDesign Kit shared design tokens.
+   Values mirror the native Figma Variables created by figma/native-component-builder. */
+:root {
+  --odk-color-brand-primary: #4f46e5;
+  --odk-color-brand-primary-hover: #4338ca;
+  --odk-color-brand-primary-subtle: #eef0ff;
+  --odk-color-text-primary: #172033;
+  --odk-color-text-secondary: #657089;
+  --odk-color-border-default: #dce3ed;
+  --odk-color-surface-canvas: #f5f7fb;
+  --odk-color-surface-default: #ffffff;
+  --odk-color-status-success: #15803d;
+  --odk-color-status-success-subtle: #dcfce7;
+  --odk-color-status-warning: #a16207;
+  --odk-color-status-warning-subtle: #fef3c7;
+  --odk-color-status-danger: #b91c1c;
+  --odk-color-status-danger-subtle: #fee2e2;
+  --odk-color-status-info: #0369a1;
+  --odk-color-status-info-subtle: #e0f2fe;
+  --odk-space-0: 0px;
+  --odk-space-1: 4px;
+  --odk-space-2: 8px;
+  --odk-space-3: 12px;
+  --odk-space-4: 16px;
+  --odk-space-5: 20px;
+  --odk-space-6: 24px;
+  --odk-space-8: 32px;
+  --odk-space-10: 40px;
+  --odk-space-12: 48px;
+  --odk-space-16: 64px;
+  --odk-radius-sm: 4px;
+  --odk-radius-md: 8px;
+  --odk-radius-lg: 12px;
+  --odk-radius-xl: 16px;
+  --odk-radius-2xl: 24px;
+  --odk-radius-pill: 999px;
+  --odk-touch-target-min: 44px;
+  --odk-focus-ring-width: 2px;
+  --odk-focus-ring-offset: 2px;
+}
