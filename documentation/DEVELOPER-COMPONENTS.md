@@ -52,11 +52,11 @@ A dependency-free browser component layer that mirrors the native Figma library.
 - Dialog uses the native `<dialog>` element; call `showModal()` on the returned node.
 - Drawer returns an overlay node; append it to `document.body` or your app root.
 - Toast appends itself to `document.body` and removes itself after its duration.
-- Tabs expose selected state; the component supports click selection. Add arrow-key tab navigation when matching the full WAI-ARIA tabs pattern is required. Pagination is a compact primitive; route-aware page links remain application-owned.
+- Tabs expose selected state, support Left/Right/Home/End keyboard navigation, and accept text or DOM-node panel content. Pagination provides previous/next actions and a page status; route-aware page links remain application-owned.
 - Date and time controls deliberately use native browser inputs; use platform-native pickers rather than shipping a custom calendar without a complete keyboard and screen-reader model.
-- File upload handles selection and drag/drop presentation only. Upload transport, server validation, security scanning and progress are application responsibilities.
+- File upload handles selection and drag/drop presentation only; dropped files are surfaced through the same callback. Upload transport, server validation, security scanning and progress are application responsibilities.
 - Carousel is manually controlled (no autoplay), exposes slide labels and previous/next controls, and responds to left/right arrow keys while focused.
-- Popover closes with Escape. For production use with interactive content, add focus entry/return and outside-click dismissal appropriate to the containing application.
+- Popover closes with Escape, returns focus to its trigger, and scopes its keyboard listener to the component rather than registering a document-wide listener.
 - All components respect `prefers-reduced-motion` in the stylesheet.
 - Components are framework-free DOM factories, not React/Vue wrappers.
 
