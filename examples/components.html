@@ -20,6 +20,10 @@
       <a href="#alerts">Alerts</a>
       <a href="#accordions">Accordions</a>
       <a href="#tooltips">Tooltips</a>
+      <a href="#breadcrumbs">Breadcrumbs</a>
+      <a href="#tables">Tables</a>
+      <a href="#progress">Progress</a>
+      <a href="#empty-states">Empty states</a>
     </nav>
   </header>
   <main class="container">
@@ -162,6 +166,70 @@
   &lt;button type="button" aria-describedby="tip"&gt;More info&lt;/button&gt;
   &lt;span role="tooltip" id="tip"&gt;Helpful context.&lt;/span&gt;
 &lt;/span&gt;</code></pre>
+    </section>
+
+
+    <section class="demo-section" id="breadcrumbs" aria-labelledby="breadcrumbs-title">
+      <h2 id="breadcrumbs-title">Breadcrumbs</h2>
+      <p>Show the current page's place in a hierarchy. Mark the current page and keep parent items as real links.</p>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol><li><a href="#buttons">Workspace</a></li><li><a href="#cards">Projects</a></li><li aria-current="page">Website refresh</li></ol>
+      </nav>
+      <pre class="component-code"><code>&lt;nav aria-label="Breadcrumb"&gt;
+  &lt;ol class="breadcrumbs-list"&gt;
+    &lt;li&gt;&lt;a href="/projects"&gt;Projects&lt;/a&gt;&lt;/li&gt;
+    &lt;li aria-current="page"&gt;Current project&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="tables" aria-labelledby="tables-title">
+      <h2 id="tables-title">Data tables</h2>
+      <p>Use table headers to describe columns and keep row content concise. This sample contains illustrative data only.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Example project status</caption>
+          <thead><tr><th scope="col">Project</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Due date</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Website refresh</th><td>Alex Morgan</td><td><span class="badge badge-success">On track</span></td><td>18 Jan</td></tr>
+            <tr><th scope="row">Mobile app</th><td>Sam Lee</td><td><span class="badge badge-warning">In review</span></td><td>24 Jan</td></tr>
+            <tr><th scope="row">Design system</th><td>Jamie Chen</td><td><span class="badge badge-neutral">Planning</span></td><td>02 Feb</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <pre class="component-code"><code>&lt;table class="data-table"&gt;
+  &lt;caption&gt;Project status&lt;/caption&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th scope="col"&gt;Project&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;&lt;tr&gt;&lt;th scope="row"&gt;Website refresh&lt;/th&gt;&lt;/tr&gt;&lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="progress" aria-labelledby="progress-title">
+      <h2 id="progress-title">Progress indicators</h2>
+      <p>Pair progress with a visible label and a meaningful value. Native progress elements expose their value to assistive technology.</p>
+      <div class="progress-list">
+        <div class="progress-item"><div><label for="progress-design">Design review</label><span>72%</span></div><progress id="progress-design" value="72" max="100">72%</progress></div>
+        <div class="progress-item"><div><label for="progress-build">Development</label><span>48%</span></div><progress id="progress-build" value="48" max="100">48%</progress></div>
+        <div class="progress-item"><div><label for="progress-launch">Launch preparation</label><span>20%</span></div><progress id="progress-launch" value="20" max="100">20%</progress></div>
+      </div>
+      <pre class="component-code"><code>&lt;label for="upload-progress"&gt;Upload progress&lt;/label&gt;
+&lt;progress id="upload-progress" value="72" max="100"&gt;72%&lt;/progress&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="empty-states" aria-labelledby="empty-states-title">
+      <h2 id="empty-states-title">Empty states</h2>
+      <p>Use empty states to explain why a region has no content and suggest a useful next step.</p>
+      <div class="empty-state">
+        <div class="empty-state-icon" aria-hidden="true">＋</div>
+        <h3>No projects yet</h3>
+        <p>Your projects will appear here. Create one to start organizing your work.</p>
+        <a class="button button-primary" href="#buttons">Create a project</a>
+      </div>
+      <pre class="component-code"><code>&lt;section class="empty-state" aria-labelledby="empty-title"&gt;
+  &lt;h3 id="empty-title"&gt;Nothing here yet&lt;/h3&gt;
+  &lt;p&gt;Explain what belongs here and what to do next.&lt;/p&gt;
+  &lt;a class="button button-primary" href="/new"&gt;Create new&lt;/a&gt;
+&lt;/section&gt;</code></pre>
     </section>
 
     <section class="demo-section" id="navigation" aria-labelledby="navigation-title">
