@@ -521,7 +521,7 @@ body{min-width:320px}
  .kit-nav{gap:16px}
  .kit-nav a{font-size:12px}
 }
-@media(max-width:680px){
+@media(max-width:680px), (pointer:coarse){
  html{font-size:16px}
  .container{width:calc(100% - 40px)}
  .kit-header{display:grid;grid-template-columns:1fr auto;gap:12px;padding-block:15px}
