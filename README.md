@@ -6,9 +6,11 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 
 ## Explore the project
 
-- **Live demo:** https://johncallingyou-cmyk.github.io/opendesign-kit/examples/
+- **Live demo:** https://johncallingyou-cmyk.github.io/opendesign-kit/
+- **Documentation:** [Browse the guides](documentation/index.html)
+- **Design tokens:** [Customize the visual foundations](documentation/design-tokens.html)
 - **Getting started:** [Set up and use the library](documentation/getting-started.md)
-- **Component showcase:** [View live examples](examples/components.html)
+- **Component playground:** [Try interactive examples](examples/components.html)
 - **Component authoring:** [Add a reusable pattern](documentation/component-authoring.md)
 - **Contributing:** [How to contribute](CONTRIBUTING.md)
 
@@ -29,9 +31,9 @@ git clone https://github.com/johncallingyou-cmyk/opendesign-kit.git
 cd opendesign-kit
 ```
 
-Open `examples/index.html` in a browser. No package installation, build step, or framework is required for the current static HTML/CSS examples.
+Open `index.html` in a browser. No package installation, build step, or framework is required for the current static HTML/CSS examples.
 
-For a local web server, run `python -m http.server 8000` from the repository root and open `http://localhost:8000/examples/`.
+For a local web server, run `python -m http.server 8000` from the repository root and open `http://localhost:8000`.
 
 ## Project structure
 
