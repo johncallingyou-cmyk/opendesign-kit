@@ -18,6 +18,10 @@ Welcome to the OpenDesign Kit documentation.
 - [Alerts & feedback](../components/alerts/README.md)
 - [Accordions](../components/accordions/README.md)
 - [Tooltips](../components/tooltips/README.md)
+- [Breadcrumbs](../components/breadcrumbs/README.md)
+- [Data tables](../components/tables/README.md)
+- [Progress indicators](../components/progress/README.md)
+- [Empty states](../components/empty-states/README.md)
 
 ## Templates
 
