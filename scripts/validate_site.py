@@ -14,12 +14,13 @@ class PageParser(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids = set()
         self.links = []
+        self.errors = []
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         element_id = attrs.get("id")
         if element_id:
             if element_id in self.ids:
-                ERRORS.append(f"duplicate id {element_id!r}")
+                self.errors.append(f"duplicate id {element_id!r}")
             self.ids.add(element_id)
         for attr in ("href", "src"):
             value = attrs.get(attr)
@@ -36,10 +37,7 @@ for path in HTML_FILES:
         ERRORS.append(f"{path.relative_to(ROOT)}: cannot read HTML ({exc})")
         continue
     pages[path.resolve()] = parser
-    for error in list(ERRORS):
-        if error.startswith("duplicate id"):
-            ERRORS.remove(error)
-            ERRORS.append(f"{path.relative_to(ROOT)}: {error}")
+    ERRORS.extend(f"{path.relative_to(ROOT)}: {error}" for error in parser.errors)
 
 for source, parser in pages.items():
     for tag, attr, raw in parser.links:
