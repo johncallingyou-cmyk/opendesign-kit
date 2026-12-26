@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Responsive examples of OpenDesign Kit component families and their vanilla JavaScript counterparts.">
+<title>Component Families · OpenDesign Kit</title>
+<link rel="stylesheet" href="../src/design-tokens.css"><link rel="stylesheet" href="../src/components.css">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:var(--odk-color-surface-canvas,#f7f8fa);color:var(--odk-color-text-primary,#172033);font:16px/1.55 Inter,system-ui,sans-serif}.shell{width:min(1120px,calc(100% - 40px));margin:auto}.top{padding:34px 0 26px;border-bottom:1px solid var(--odk-color-border-default)}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--odk-color-brand-primary)}h1{font-size:clamp(32px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:10px 0}.lede{max-width:700px;color:var(--odk-color-text-secondary)}.nav{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}.nav a{color:var(--odk-color-brand-primary)}main{padding:30px 0 60px}.intro{margin-bottom:26px}.section{margin:28px 0}.section h2{font-size:22px;margin:0 0 5px}.section>p{margin:0 0 14px;color:var(--odk-color-text-secondary)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.demo{min-width:0;padding:18px;border:1px solid var(--odk-color-border-default);border-radius:14px;background:var(--odk-color-surface-default,#fff)}.demo h3{font-size:14px;margin:0 0 12px}.sample{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0}.sample.stack{display:grid;align-items:start}.demo .odk-field{min-width:0;width:100%;max-width:420px}.wide{grid-column:1/-1}.muted{color:var(--odk-color-text-secondary);font-size:13px}.footer{padding:24px 0 40px;border-top:1px solid var(--odk-color-border-default);color:var(--odk-color-text-secondary);font-size:13px}.footer a{color:var(--odk-color-brand-primary)}@media(max-width:680px){.shell{width:min(100% - 28px,1120px)}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.demo{padding:15px}.top{padding-top:24px}.nav{gap:10px 14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell"><div class="eyebrow">OpenDesign Kit · Developer parity</div><h1>Component families</h1><p class="lede">A practical, responsive catalogue of reusable interface building blocks. Every sample below is rendered by the framework-free JavaScript component API, with CSS tokens shared across the library.</p><nav class="nav" aria-label="Page navigation"><a href="../index.html">Home</a><a href="../examples/extended-components.html">Extended catalogue</a><a href="../documentation/DEVELOPER-COMPONENTS.md">Developer API</a><a href="../documentation/COMPONENT-PARITY.md">Parity specification</a><a href="https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf">Figma library</a></nav></div></header>
+<main class="shell"><p class="intro muted">Examples use native HTML semantics wherever possible. Date/time controls use browser-native pickers; file upload callbacks do not send files to a server.</p>
+<section class="section"><h2>Navigation & actions</h2><p>Wayfinding, grouped actions and compact selection.</p><div class="grid">
+<article class="demo"><h3>Breadcrumbs</h3><div id="breadcrumbs"></div></article>
+<article class="demo"><h3>Segmented control</h3><div id="segmented"></div><p class="muted" id="segment-value">Selected: Overview</p></article>
+<article class="demo"><h3>Button group & floating action</h3><div id="button-group"></div><p class="muted">The floating action button is fixed to the lower corner.</p></article>
+<article class="demo"><h3>Link & divider</h3><div id="link"></div><div id="divider"></div></article>
+</div></section>
+<section class="section"><h2>Inputs & selection</h2><p>Search, date/time, file selection and native browser controls.</p><div class="grid">
+<article class="demo"><h3>Search field</h3><div id="search"></div><p class="muted" id="search-value">Type to see the callback value.</p></article>
+<article class="demo"><h3>Date & time picker</h3><div id="date"></div><div id="time"></div></article>
+<article class="demo wide"><h3>File upload / drop zone</h3><div id="upload"></div><p class="muted" id="file-value">No files selected.</p></article>
+</div></section>
+<section class="section"><h2>Data & content</h2><p>Semantic lists, meters and manually controlled carousels.</p><div class="grid">
+<article class="demo"><h3>List</h3><div id="list"></div></article>
+<article class="demo"><h3>Meter</h3><div id="meter"></div><p class="muted">Native meter exposes its value to assistive technology.</p></article>
+<article class="demo wide"><h3>Carousel</h3><div id="carousel"></div></article>
+</div></section>
+<section class="section"><h2>Disclosure & feedback</h2><p>Small contextual patterns and clear system status.</p><div class="grid">
+<article class="demo"><h3>Popover</h3><div id="popover"></div></article>
+<article class="demo"><h3>Tooltip & spinner</h3><div id="tooltip" class="sample"></div><p class="muted">Spinner uses a status label and respects reduced-motion preferences.</p></article>
+<article class="demo"><h3>Badge & alert</h3><div id="feedback" class="sample stack"></div></article>
+<article class="demo"><h3>Rating & stepper</h3><div id="rating"></div><div id="stepper"></div></article>
+</div></section>
+</main>
+<footer class="footer"><div class="shell">OpenDesign Kit · <a href="../documentation/COMPONENT-PARITY.md">Component parity specification</a> · <a href="https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf">Native Figma library</a></div></footer>
+<script type="module">
+import {Breadcrumbs,SegmentedControl,ButtonGroup,FloatingActionButton,Link,Divider,SearchField,DateTimeField,FileUpload,List,Meter,Carousel,Popover,Tooltip,Spinner,Badge,Alert,Rating,Stepper} from "../src/components.js";
+const mount=(id,node)=>document.getElementById(id).append(node);
+mount("breadcrumbs",Breadcrumbs({items:[{label:"Workspace",href:"#workspace"},{label:"Projects",href:"#projects"},{label:"Design system"}]}));
+mount("segmented",SegmentedControl({label:"View",value:"overview",options:[{label:"Overview",value:"overview"},{label:"Activity",value:"activity"},{label:"Settings",value:"settings"}],onChange:v=>document.getElementById("segment-value").textContent="Selected: "+v}));
+mount("button-group",ButtonGroup({label:"Document actions",items:[{label:"Save",onClick:()=>alert("Saved")},{label:"Share",variant:"secondary",onClick:()=>alert("Share action")}]}));
+mount("button-group",FloatingActionButton({label:"Create new item",onClick:()=>alert("Create action")}));
+mount("link",Link({label:"Read the developer guide",href:"../documentation/DEVELOPER-COMPONENTS.md"}));mount("divider",Divider({label:"OR"}));
+mount("search",SearchField({label:"Search components",placeholder:"Search components…",onSearch:v=>document.getElementById("search-value").textContent=v?"Searching for: "+v:"Type to see the callback value."}));
+mount("date",DateTimeField({label:"Choose a date",type:"date"}));mount("time",DateTimeField({label:"Choose a time",type:"time"}));
+mount("upload",FileUpload({label:"Choose files or drop them here",multiple:true,onChange:files=>document.getElementById("file-value").textContent=files.length+" file(s) selected"}));
+mount("list",List({items:[{label:"Design foundations",description:"Tokens, type and spacing"},{label:"Reusable components",description:"States and interaction contracts"},{label:"Responsive patterns",description:"Desktop, tablet and mobile"}]}));
+mount("meter",Meter({label:"Storage used",value:72,max:100,low:30,high:85,optimum:20}));
+mount("carousel",Carousel({label:"Getting started",items:[{label:"Discover",content:"<strong>Discover</strong> — map the user need and the product context."},{label:"Design",content:"Design a clear component anatomy and its important states."},{label:"Build",content:"Implement semantic HTML, responsive styles and documented behaviour."}]}));
+mount("popover",Popover({label:"What is this?",content:"A popover presents contextual information or a small task without navigating away."}));
+mount("tooltip",Tooltip({label:"Keyboard accessible hint",content:"This uses the browser's native title tooltip."}));mount("tooltip",Spinner({label:"Loading sample"}));
+mount("feedback",Badge({label:"Ready",tone:"success"}));mount("feedback",Alert({title:"All changes saved",message:"Your component examples are up to date.",tone:"success"}));
+mount("rating",Rating({value:4,onChange:v=>console.info("Rating:",v)}));mount("stepper",Stepper({value:2,min:1,max:8,onChange:v=>console.info("Quantity:",v)}));
+</script>
+</body></html>
