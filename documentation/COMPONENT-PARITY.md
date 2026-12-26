@@ -38,6 +38,12 @@ OpenDesign Kit maintains one component contract across design and implementation
 | Feedback | Loading / spinner | Inline, button, page; size | Accessible loading label and reduced motion |
 | People | Avatar / avatar group | Image, initials, fallback, presence, overflow | Alt/fallback, group label and presence text |
 | People | Rating | Read-only and interactive, half-step if needed | Accessible radio group or labelled output |
+| Navigation | Breadcrumbs / links | Current page, hierarchy, internal/external | Navigation landmark, ordered list and safe external-link attributes |
+| Inputs | Date/time picker | Native desktop/mobile, min/max, disabled, error | Native date/time controls by default |
+| Inputs | File upload / drop zone | Empty, drag-over, selected, error, disabled | Native file input, drag/drop callback; transport remains app-owned |
+| Actions | Segmented control / button group / FAB | Selected, disabled, compact, touch target | Button group with pressed state and accessible FAB name |
+| Data | List / meter / carousel | Density, thresholds, slide states and controls | Semantic lists, native meter, labelled manual carousel |
+| Utilities | Search / tooltip / popover / divider / spinner | Clear, open/closed, placement, loading | Native search input, tooltip fallback, Escape-dismissible popover, separator and status |
 
 ## Responsive contracts
 
@@ -75,7 +81,7 @@ This is a curated, product-useful baseline, not a claim to include every compone
 
 ## Native Figma generation
 
-The native Figma library is available at [OpenDesign Kit — Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf). The repository also includes an optional local generator at [figma/native-component-builder](../figma/native-component-builder/README.md). The developer token export is [src/design-tokens.css](../src/design-tokens.css).
+The native Figma library is available at [OpenDesign Kit — Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf). The repository also includes an optional local generator at [figma/native-component-builder](../figma/native-component-builder/README.md). The developer token export is [src/design-tokens.css](../src/design-tokens.css). The expanded live developer catalogue is [Extended Components](../examples/extended-components.html), and the new component parity examples are in [Component Families](../examples/component-families.html).
 
 
 ## Implemented native library
@@ -84,4 +90,4 @@ The native Figma library is available at [OpenDesign Kit — Design System](http
 - The Figma file is on a Starter plan, which limits this file to three pages and one mode per variable collection. The Foundations, Components and Patterns pages fit within that limit.
 - The matching framework-free developer API is in [src/components.js](../src/components.js) and [src/components.css](../src/components.css), with usage guidance in [DEVELOPER-COMPONENTS.md](DEVELOPER-COMPONENTS.md).
 - The Figma library uses native Variables and component sets; component sets are named to match developer exports.
-- Code Connect records are not yet attached; Figma MCP's Starter-plan tool-call limit was reached before those mappings could be written.
+- Code Connect records are not yet attached. The Figma MCP Starter-plan tool-call limit prevented further writes in this session; these additional families are implemented in code and specified here but are not yet represented as native Figma component sets.

@@ -38,8 +38,12 @@ A dependency-free browser component layer that mirrors the native Figma library.
 | Toast / snackbar | `Toast` | tone, duration |
 | Empty state | `EmptyState` | title, message, action |
 | Rating | `Rating` | value, max, callback |
+| Navigation | `Breadcrumbs`, `Link` | current-page semantics, internal/external destinations |
+| Data display | `List`, `Meter`, `Carousel` | ordered/unordered, thresholds, keyboard-operable slides |
+| Actions | `SegmentedControl`, `ButtonGroup`, `FloatingActionButton` | pressed state, grouped actions, accessible FAB name |
+| Utilities | `Spinner`, `Tooltip`, `Popover`, `Divider` | status label, native tooltip fallback, dismissible disclosure, separator |
 | Stepper | `Stepper` | value, min, max, callback |
-| Input utilities | `TextArea`, `Select`, `RadioGroup`, `Slider`, `Chip`, `IconButton` | semantic native controls |
+| Input utilities | `TextArea`, `Select`, `RadioGroup`, `Slider`, `Chip`, `IconButton`, `SearchField`, `DateTimeField`, `FileUpload` | native input semantics, validation hooks, file selection/drop callbacks |
 
 ## Behaviour and accessibility
 
@@ -48,7 +52,11 @@ A dependency-free browser component layer that mirrors the native Figma library.
 - Dialog uses the native `<dialog>` element; call `showModal()` on the returned node.
 - Drawer returns an overlay node; append it to `document.body` or your app root.
 - Toast appends itself to `document.body` and removes itself after its duration.
-- Tabs and pagination expose ARIA state. Production applications should add arrow-key tab navigation and route-aware pagination as required by their product.
+- Tabs expose selected state; the component supports click selection. Add arrow-key tab navigation when matching the full WAI-ARIA tabs pattern is required. Pagination is a compact primitive; route-aware page links remain application-owned.
+- Date and time controls deliberately use native browser inputs; use platform-native pickers rather than shipping a custom calendar without a complete keyboard and screen-reader model.
+- File upload handles selection and drag/drop presentation only. Upload transport, server validation, security scanning and progress are application responsibilities.
+- Carousel is manually controlled (no autoplay), exposes slide labels and previous/next controls, and responds to left/right arrow keys while focused.
+- Popover closes with Escape. For production use with interactive content, add focus entry/return and outside-click dismissal appropriate to the containing application.
 - All components respect `prefers-reduced-motion` in the stylesheet.
 - Components are framework-free DOM factories, not React/Vue wrappers.
 
