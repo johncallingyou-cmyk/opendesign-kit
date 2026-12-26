@@ -1,31 +1,17 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="OpenDesign Kit documentation: setup, components, design tokens, accessibility and contribution guides.">
-<meta name="color-scheme" content="light dark"><title>Documentation — OpenDesign Kit</title>
-<link rel="canonical" href="https://johncallingyou-cmyk.github.io/opendesign-kit/documentation/">
-<link rel="icon" href="/opendesign-kit/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../src/styles.css">
-<script defer src="../src/theme.js"></script>
-  <script defer src="../src/experience.js"></script>
-</head>
-<body class="docs-page">
-<header class="docs-topbar"><a class="brand" href="../index.html">◈ OpenDesign Kit</a><nav><a href="../examples/components.html">Playground</a><a href="../index.html">Home</a><button class="button button-secondary" type="button" data-theme-toggle aria-pressed="false">Toggle theme</button></nav></header>
-<div class="docs-layout">
-<aside class="docs-sidebar"><a class="docs-back" href="../index.html">← Back to home</a><label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search guides…"><nav id="docs-nav" aria-label="Documentation">
-<a href="#start">Getting started</a><a href="#components">Components</a><a href="#tokens">Design tokens</a><a href="#figma">Figma resources</a><a href="../motion/index.html">Motion Studio</a><a href="#responsive">Responsive layouts</a><a href="#accessibility">Accessibility</a><a href="#quality">Quality checks</a><a href="#contributing">Contributing</a>
-</nav></aside>
-<main class="docs-content">
-<div class="eyebrow">DOCUMENTATION / OVERVIEW</div><h1>Build with clarity.</h1><p class="lead">Everything you need to explore, adapt and contribute to OpenDesign Kit. The library uses plain HTML, CSS and small progressive-enhancement scripts.</p>
-<section id="start"><h2>Getting started</h2><p>Clone the repository and open the root <code>index.html</code> file, or serve the project locally. There is no package installation or build step.</p><pre class="component-code"><code>git clone https://github.com/johncallingyou-cmyk/opendesign-kit.git
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Documentation — OpenDesign Kit</title><link rel="stylesheet" href="../src/styles.css"><script defer src="../src/theme.js"></script></head>
+<body class="docs-page visual-docs"><header class="docs-topbar"><a class="brand" href="../index.html">◈ OpenDesign Kit</a><nav><a href="../examples/components.html">Components</a><a href="../index.html">Home</a><button class="button button-secondary" type="button" data-theme-toggle aria-pressed="false">Theme</button></nav></header>
+<main class="docs-home"><div class="eyebrow">THE QUICK GUIDE</div><h1>Find what you need.</h1><p class="lead">Short guides to help you get moving.</p>
+<div class="docs-card-grid">
+<a href="#start"><span>01</span><b>Getting started</b><small>Install nothing. Open and use.</small><i>↗</i></a>
+<a href="../examples/components.html"><span>02</span><b>Components</b><small>Live examples you can adapt.</small><i>↗</i></a>
+<a href="design-tokens.html"><span>03</span><b>Design tokens</b><small>Colour, typography and spacing.</small><i>↗</i></a>
+<a href="../designers/index.html"><span>04</span><b>Figma resources</b><small>Desktop and mobile SVG libraries.</small><i>↗</i></a>
+<a href="../motion/index.html"><span>05</span><b>Motion studio</b><small>Transitions and interactions.</small><i>↗</i></a>
+<a href="#quality"><span>06</span><b>Quality & accessibility</b><small>Checks before you ship.</small><i>↗</i></a>
+</div>
+<section id="start" class="docs-compact-section"><h2>Getting started</h2><p>Clone the repository, then open <code>index.html</code>. No package install or build step is required.</p><pre class="component-code"><code>git clone https://github.com/johncallingyou-cmyk/opendesign-kit.git
 cd opendesign-kit
-python -m http.server 8000</code></pre><p>Open <code>http://localhost:8000</code> in your browser.</p></section>
-<section id="components"><h2>Components</h2><p>Browse the <a href="../examples/components.html">interactive component playground</a> for live examples of buttons, cards, forms, badges, alerts, accordions, tooltips, breadcrumbs, tables, progress indicators and empty states.</p><p>Each example includes semantic HTML and a copyable starting snippet. Adapt the markup and verify the behaviour in your own product before shipping.</p></section>
-<section id="tokens"><h2>Design tokens</h2><p>Shared CSS custom properties define the core visual language: colours, typography, spacing, shape, borders and elevation. See the <a href="design-tokens.html">design tokens reference</a> for the full palette and examples.</p></section>
-<section id="figma"><h2>Motion and prototyping</h2><p>Explore the <a href="../motion/index.html">Motion & Interaction Studio</a> for interactive transition, micro-interaction, overlay, scroll and feedback examples, plus a practical Figma motion guide.</p><h2>Figma-ready resources</h2><p>The <a href="../designers/index.html">Designer resource hub</a> now separates Desktop and Mobile libraries. Both share tokens and component naming, while mobile patterns use touch-first controls, stacked cards, mobile forms and bottom navigation. Import SVG artwork into Figma, ungroup it, then create native components, variants, Auto Layout and responsive constraints.</p></section>
-<section id="responsive"><h2>Responsive layouts</h2><p>Start with a fluid content width, use CSS Grid or Flexbox for layout, and add breakpoints only when the content needs them. Test narrow phone widths, tablet widths and wide desktop screens. Avoid fixed widths that create horizontal page scrolling.</p></section>
-<section id="accessibility"><h2>Accessibility</h2><ul><li>Use semantic landmarks and a logical heading order.</li><li>Give form controls visible labels and useful validation messages.</li><li>Keep keyboard focus visible and interactive targets comfortably sized.</li><li>Never communicate state using colour alone.</li><li>Respect <code>prefers-reduced-motion</code> and maintain readable contrast.</li></ul></section>
-<section id="quality"><h2>Quality checks</h2><p>Run <code>python scripts/validate_site.py</code> to check local links, anchors and duplicate IDs. This static check does not replace browser testing or a full accessibility audit.</p><p>Before release, test at mobile, tablet and desktop widths, verify keyboard navigation, inspect focus states, and check the browser console.</p></section>
-<section id="contributing"><h2>Contributing</h2><p>Small, focused improvements are welcome. Read the <a href="../CONTRIBUTING.md">contribution guide</a>, keep examples framework-free, and include accessible markup with responsive behaviour.</p><a class="button button-primary" href="https://github.com/johncallingyou-cmyk/opendesign-kit">Contribute on GitHub ↗</a></section>
-<footer class="docs-footer">OpenDesign Kit · MIT License · <a href="../LICENSE">Read the license</a></footer>
-</main></div><script defer src="../src/docs-search.js"></script></body></html>
+python -m http.server 8000</code></pre></section>
+<section id="quality" class="docs-compact-section"><h2>Before you ship</h2><ul><li>Check phone, tablet and desktop widths.</li><li>Use keyboard navigation and visible focus states.</li><li>Label form controls and respect reduced motion.</li><li>Run <code>python scripts/validate_site.py</code> for link and anchor checks.</li></ul></section>
+<footer class="docs-footer">OpenDesign Kit · MIT License · <a href="../LICENSE">Read the license</a></footer></main></body></html>
