@@ -722,5 +722,33 @@ body{--motion-ease:cubic-bezier(.2,.75,.25,1)}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1deg)}}
 @keyframes chart-pop{from{transform:scaleY(.12);opacity:.3}to{transform:scaleY(1);opacity:1}}
 @media(hover:hover) and (pointer:fine){body.has-motion-cursor .motion-cursor-glow{opacity:1}}
-@media(max-width:700px){.motion-reveal{transform:translate3d(0,18px,0)}.kit-hero-art{transform:none!important}.art-window{transform:none!important}.motion-cursor-glow{display:none}}
+@media(max-width:700px){.motion-reveal{transform:translate3d(0,18px,0)}.motion-cursor-glow{display:none}}
 @media(prefers-reduced-motion:reduce){.motion-progress,.motion-cursor-glow{display:none}.motion-reveal{opacity:1;transform:none;transition:none}.kit-hero-copy .kit-eyebrow,.kit-hero-copy h1,.kit-hero-copy>p,.kit-hero-copy .actions,.kit-hero-meta,.art-float,.art-chart i{animation:none}.kit-hero-art,.art-window{transform:none!important;will-change:auto}.button::after{display:none}}
+
+/* Touch-first motion: all key interactions remain visible on phones and desktop-mode browsers */
+.kit-hero-art{transform:translate3d(0,var(--parallax-y,0px),0) rotate(var(--parallax-rotate,0deg));transition:transform .18s linear;will-change:transform}
+.art-window{transform:perspective(900px) rotateY(var(--tilt-y,0deg)) rotateX(var(--tilt-x,0deg));transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .3s ease}
+.kit-hero-art.touch-tilting .art-window{box-shadow:0 24px 60px rgba(79,70,229,.2)}
+.button{isolation:isolate;touch-action:manipulation}
+.button::before{content:"";position:absolute;z-index:-1;left:var(--tap-x,50%);top:var(--tap-y,50%);width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.28);transform:translate(-50%,-50%) scale(0);opacity:0;pointer-events:none}
+.button.is-tapped::before{animation:tap-ripple .55s ease-out}
+.button.is-tapped{animation:button-pop .32s cubic-bezier(.2,.8,.2,1)}
+.kit-library-card,.product-next-card{transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s ease}
+@keyframes tap-ripple{0%{transform:translate(-50%,-50%) scale(0);opacity:.65}100%{transform:translate(-50%,-50%) scale(18);opacity:0}}
+@keyframes button-pop{0%{transform:scale(1)}45%{transform:scale(.96)}100%{transform:scale(1)}}
+@media(max-width:700px),(pointer:coarse){
+ .motion-progress{height:4px}
+ .motion-reveal{transform:translate3d(0,22px,0);transition-duration:.58s}
+ .kit-hero-art{transform:translate3d(0,var(--parallax-y,0px),0) rotate(var(--parallax-rotate,0deg))!important}
+ .art-window{transform:perspective(760px) rotateY(var(--tilt-y,0deg)) rotateX(var(--tilt-x,0deg))!important}
+ .art-float{animation-duration:4.2s}
+ .button::after{animation:mobile-button-shimmer 3.8s ease-in-out infinite}
+ .kit-library-card:active,.product-next-card:active{transform:scale(.985)}
+ .button{min-height:44px}
+}
+@keyframes mobile-button-shimmer{0%,72%,100%{transform:translateX(-170%) rotate(20deg)}84%{transform:translateX(650%) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){
+ .kit-hero-art,.art-window{transform:none!important;transition:none!important}
+ .button.is-tapped,.button.is-tapped::before{animation:none}
+ .button::after{animation:none}
+}
