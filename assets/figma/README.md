@@ -33,3 +33,7 @@ Includes viewport guidance for mobile (360–430px), tablet (768–1024px), desk
 5. Recreate the shared token values as Figma variables.
 
 SVGs are editable vector assets, not native .fig files or preconfigured Figma component sets. The desktop and mobile sheets are starting patterns; use Auto Layout and constraints when turning them into production-ready components.
+
+## Production-ready Figma setup
+- [Component specifications](COMPONENT-SPECIFICATIONS.md): naming, component properties, variants and Auto Layout recipes.
+- [Responsive layout guidelines](RESPONSIVE-GUIDELINES.md): desktop, tablet and mobile behaviours and validation checklists.
