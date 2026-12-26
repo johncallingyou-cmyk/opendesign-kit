@@ -14,6 +14,10 @@ Welcome to the OpenDesign Kit documentation.
 - [Cards](../components/cards/README.md)
 - [Forms](../components/forms/README.md)
 - [Navigation](../components/navigation/README.md)
+- [Badges & status labels](../components/badges/README.md)
+- [Alerts & feedback](../components/alerts/README.md)
+- [Accordions](../components/accordions/README.md)
+- [Tooltips](../components/tooltips/README.md)
 
 ## Templates
 
