@@ -685,3 +685,42 @@ body{min-width:320px}
 .dashboard-theme-control{position:absolute;z-index:3;top:16px;right:20px;display:flex;align-items:center;gap:12px}
 .dashboard-theme-control>a{color:var(--color-muted);font-size:12px;text-decoration:none}
 @media(max-width:720px){.dashboard-theme-control{position:static;justify-content:flex-end;padding:12px 16px}.dashboard-shell{display:flex;flex-direction:column}.dashboard-sidebar{width:100%}}
+
+/* Playful motion layer: scroll reveals, parallax, tilt and micro-interactions */
+html{scroll-padding-top:90px}
+body{--motion-ease:cubic-bezier(.2,.75,.25,1)}
+.motion-progress{position:fixed;z-index:1000;inset:0 0 auto;height:3px;pointer-events:none;background:transparent}
+.motion-progress span{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left center;background:linear-gradient(90deg,#4f46e5,#a78bfa,#22d3ee);will-change:transform}
+.motion-reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s var(--motion-ease),transform .75s var(--motion-ease);transition-delay:var(--reveal-delay,0ms)}
+.motion-reveal.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.kit-hero-copy .kit-eyebrow{animation:motion-rise .7s both}
+.kit-hero-copy h1{animation:motion-rise .85s .08s both}
+.kit-hero-copy>p{animation:motion-rise .85s .16s both}
+.kit-hero-copy .actions{animation:motion-rise .85s .24s both}
+.kit-hero-meta{animation:motion-rise .85s .32s both}
+.kit-hero-art{transform:translate3d(0,var(--parallax-y,0px),0) rotate(var(--parallax-rotate,0deg));transform-style:preserve-3d;will-change:transform}
+.art-window{transition:transform .45s var(--motion-ease),box-shadow .45s ease;transform:perspective(1100px) rotateY(var(--tilt-y,0deg)) rotateX(var(--tilt-x,0deg))}
+.kit-hero-art:hover .art-window{box-shadow:0 34px 90px rgba(50,55,130,.22)}
+.art-float{animation:floaty 5s ease-in-out infinite}
+.art-float-bottom{animation-delay:-2.3s}
+.art-float-top{animation-delay:-.8s}
+.art-chart i{transform-origin:bottom;animation:chart-pop .85s var(--motion-ease) both}
+.art-chart i:nth-child(2){animation-delay:.08s}.art-chart i:nth-child(3){animation-delay:.16s}.art-chart i:nth-child(4){animation-delay:.24s}.art-chart i:nth-child(5){animation-delay:.32s}.art-chart i:nth-child(6){animation-delay:.4s}.art-chart i:nth-child(7){animation-delay:.48s}
+.kit-library-card,.product-next-card,.kit-template-card{transform-style:preserve-3d;will-change:transform}
+.kit-library-card:focus-visible,.product-next-card:focus-visible,.kit-template-card a:focus-visible{outline-offset:5px}
+.button{position:relative;overflow:hidden}
+.button::after{content:"";position:absolute;inset:-60% auto -60% -40%;width:28%;transform:translateX(-170%) rotate(20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);transition:transform .7s ease;pointer-events:none}
+.button:hover::after{transform:translateX(650%) rotate(20deg)}
+.button:active{transform:translateY(2px) scale(.985)}
+.kit-brand-mark{display:inline-block;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.kit-brand:hover .kit-brand-mark{transform:rotate(90deg) scale(1.15)}
+.kit-nav a,.docs-topbar nav a{position:relative}
+.kit-nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:2px;background:var(--color-primary);transition:right .25s ease}
+.kit-nav a:hover::after{right:0}
+.motion-cursor-glow{position:fixed;z-index:-1;left:0;top:0;width:340px;height:340px;border-radius:50%;pointer-events:none;opacity:.0;background:radial-gradient(circle,rgba(99,102,241,.10),transparent 68%);transform:translate(-50%,-50%);transition:opacity .25s ease}
+@keyframes motion-rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(-1deg)}}
+@keyframes chart-pop{from{transform:scaleY(.12);opacity:.3}to{transform:scaleY(1);opacity:1}}
+@media(hover:hover) and (pointer:fine){body.has-motion-cursor .motion-cursor-glow{opacity:1}}
+@media(max-width:700px){.motion-reveal{transform:translate3d(0,18px,0)}.kit-hero-art{transform:none!important}.art-window{transform:none!important}.motion-cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.motion-progress,.motion-cursor-glow{display:none}.motion-reveal{opacity:1;transform:none;transition:none}.kit-hero-copy .kit-eyebrow,.kit-hero-copy h1,.kit-hero-copy>p,.kit-hero-copy .actions,.kit-hero-meta,.art-float,.art-chart i{animation:none}.kit-hero-art,.art-window{transform:none!important;will-change:auto}.button::after{display:none}}
