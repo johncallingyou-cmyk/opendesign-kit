@@ -5,6 +5,7 @@ Welcome to the OpenDesign Kit documentation.
 ## Start here
 
 - [Getting started](getting-started.md) — clone the project, preview examples, use the stylesheet, and customize design tokens.
+- [Quality checks](quality-checks.md) — run the local static-site smoke test and understand its scope.
 - [Component authoring](component-authoring.md) — conventions for adding and documenting reusable patterns.
 - [Contributing](../CONTRIBUTING.md) — branch workflow, code expectations, and pull request checklist.
 
