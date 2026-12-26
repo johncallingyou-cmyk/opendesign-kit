@@ -12,7 +12,7 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 - **Getting started:** [Set up and use the library](documentation/getting-started.md)
 - **Component playground:** [Try interactive examples](examples/components.html)
 - **Designer resources:** [Download Figma-ready SVGs, layouts and design tokens](designers/index.html)
-- **Native Figma design system:** [Open editable Figma Variables, type styles and component sets](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf)
+- **Native Figma design system:** [Open the editable Figma library](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf) (existing three-page library)\n- **Figma component builder:** [Generate 42 native component families](figma/native-component-builder/README.md) in a duplicate or new Figma Design file
 - **Developer components:** [Reusable vanilla JS component API](documentation/DEVELOPER-COMPONENTS.md)
 - **Component styles:** [Token-aligned CSS](src/components.css)
 - **Shared developer tokens:** [CSS design tokens](src/design-tokens.css)
@@ -21,7 +21,7 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 
 ## What's included
 
-- CSS custom properties for color, typography, spacing, borders, and elevation
+- CSS custom properties for color, typography, spacing, borders, and elevation\n- 42 reusable framework-free JavaScript component exports and interactive examples\n- Figma-native component-set generator with Default/Disabled variants and shared token foundations
 - Figma-ready editable SVG components, landing/dashboard/mobile layouts, and shared design tokens
 - Responsive layout foundations and reusable component classes
 - Examples for buttons, cards, forms, navigation, feedback, data display, and disclosure patterns
