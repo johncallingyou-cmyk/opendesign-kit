@@ -1,1 +1,0 @@
-# Landing page template\n\nSee `examples/index.html` for a responsive landing page using the starter styles.\n
