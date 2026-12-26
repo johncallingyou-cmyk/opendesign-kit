@@ -27,21 +27,21 @@ function makeAuto(parent,name,vertical=false){
 async function addTokens(){
   const specs=[
     ["OpenDesign Kit · Color","COLOR",[
-      ["color/brand/primary",P.primary,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/brand/primary",P.primary,["FRAME_FILL","SHAPE_FILL"]],\n      ["color/brand/primary-subtle",P.primarySoft,["FRAME_FILL","SHAPE_FILL"]],
       ["color/text/primary",P.ink,["TEXT_FILL"]],
       ["color/text/secondary",P.muted,["TEXT_FILL"]],
       ["color/border/default",P.line,["STROKE_COLOR"]],
       ["color/surface/canvas",P.canvas,["FRAME_FILL","SHAPE_FILL"]],
       ["color/surface/default",P.white,["FRAME_FILL","SHAPE_FILL"]],
-      ["color/status/success",P.success,["TEXT_FILL","SHAPE_FILL"]],
-      ["color/status/warning",P.warning,["TEXT_FILL","SHAPE_FILL"]],
-      ["color/status/danger",P.danger,["TEXT_FILL","SHAPE_FILL"]],
-      ["color/status/info",P.info,["TEXT_FILL","SHAPE_FILL"]]
+      ["color/status/success",P.success,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/success-subtle",P.successSoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/status/warning",P.warning,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/warning-subtle",P.warningSoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/status/danger",P.danger,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/danger-subtle",P.dangerSoft,["FRAME_FILL","SHAPE_FILL"]],
+      ["color/status/info",P.info,["TEXT_FILL","SHAPE_FILL"]],\n      ["color/status/info-subtle",P.infoSoft,["FRAME_FILL","SHAPE_FILL"]]
     ]],
     ["OpenDesign Kit · Spacing","FLOAT",[0,4,8,12,16,20,24,32,40,48,64].map(n=>["space/"+n,n,["GAP"]])],
     ["OpenDesign Kit · Radius","FLOAT",[4,8,12,16,24,999].map(n=>["radius/"+(n===999?"pill":n),n,["CORNER_RADIUS"]])]
   ];
-  for(const [name,type,items] of specs){
+  const byHex={};\n  for(const [name,type,items] of specs){
     let collection=(await figma.variables.getLocalVariableCollectionsAsync()).find(c=>c.name===name);
     if(!collection)collection=figma.variables.createVariableCollection(name);
     const existing=await figma.variables.getLocalVariablesAsync(type);
@@ -49,7 +49,7 @@ async function addTokens(){
       let variable=existing.find(v=>v.name===token&&v.variableCollectionId===collection.id);
       if(!variable)variable=figma.variables.createVariable(token,collection,type);
       variable.scopes=scopes;
-      variable.setValueForMode(collection.defaultModeId,type==="COLOR"?{...rgb(value),a:1}:value);
+      variable.setValueForMode(collection.defaultModeId,type==="COLOR"?{...rgb(value),a:1}:value);\n      if(type==="COLOR")byHex[value]=variable;
     }
   }
 }
@@ -97,7 +97,7 @@ const families=[
   ["Carousel Controls","Manual slide navigation","‹       1 / 4       ›",P.white,P.primary],
   ["Divider","Content separation","Section label",P.white,P.muted]
 ];
-async function createFamily(page,def,index){
+async function createFamily(page,def,index,tokenByHex){
   const [name,description,copy,bg,fg]=def;
   const variants=[];
   for(const state of ["Default","Disabled"]){
@@ -106,7 +106,7 @@ async function createFamily(page,def,index){
     c.primaryAxisAlignItems="CENTER";c.counterAxisAlignItems="CENTER";c.itemSpacing=8;
     c.paddingTop=10;c.paddingBottom=10;c.paddingLeft=14;c.paddingRight=14;
     c.cornerRadius=name==="Badge"||name==="Chip"||name==="Avatar"?999:9;
-    c.fills=paint(state==="Disabled"?P.canvas:bg);
+    c.fills=[boundPaint(state==="Disabled"?P.canvas:bg,tokenByHex[state==="Disabled"?P.canvas:bg])];
     c.strokes=name.includes("Field")||name==="Select"||name==="Date Picker"||name==="Time Picker"||name==="Text Area"?[{type:"SOLID",color:rgb(P.line)}]:[];
     c.opacity=state==="Disabled"?0.48:1;
     const t=await label(c,"label",copy,13,state==="Disabled"?P.muted:fg,"Semi Bold");
@@ -144,13 +144,13 @@ async function buildFoundations(page){
   await label(f,"type-caption","Caption / 12",12,P.muted);
   return f.id;
 }
-async function buildComponents(page){
+async function buildComponents(page,tokenByHex){
   const header=makeAuto(page,"Components / Introduction",true);header.x=48;header.y=36;
   await label(header,"eyebrow","OPENDESIGN KIT  /  COMPONENT LIBRARY",11,P.primary,"Semi Bold");
   await label(header,"title","Reusable interface components",30,P.ink,"Bold");
   await label(header,"body","Editable native component sets. Each family includes a default and disabled state plus an exposed Label property.",13,P.muted);
   const created=[];
-  for(let i=0;i<families.length;i++)created.push(await createFamily(page,families[i],i));
+  for(let i=0;i<families.length;i++)created.push(await createFamily(page,families[i],i,tokenByHex));
   return {headerId:header.id,sets:created};
 }
 async function buildPatterns(page){
@@ -170,13 +170,13 @@ async function run(){
   await figma.loadFontAsync({family:"Inter",style:"Regular"});
   await figma.loadFontAsync({family:"Inter",style:"Semi Bold"});
   await figma.loadFontAsync({family:"Inter",style:"Bold"});
-  await addTokens();
+  const tokenByHex=await addTokens();
   const generated=figma.root.children.filter(p=>p.name.startsWith("ODK · "));
   for(const page of generated)page.remove();
   const foundations=figma.createPage();foundations.name="ODK · 01 Foundations";
   await figma.setCurrentPageAsync(foundations);const foundationId=await buildFoundations(foundations);
   const components=figma.createPage();components.name="ODK · 02 Components";
-  await figma.setCurrentPageAsync(components);const result=await buildComponents(components);
+  await figma.setCurrentPageAsync(components);const result=await buildComponents(components,tokenByHex);
   const patterns=figma.createPage();patterns.name="ODK · 03 Patterns";
   await figma.setCurrentPageAsync(patterns);await buildPatterns(patterns);
   return {pages:[foundations.id,components.id,patterns.id],foundationFrameId:foundationId,componentSets:result.sets,componentSetCount:result.sets.length,variantCount:result.sets.reduce((n,s)=>n+s.variants,0),note:"This plugin creates native editable component sets in the current Figma file. Run it in a duplicate or new file first; it replaces only pages named with the ODK · prefix."};
