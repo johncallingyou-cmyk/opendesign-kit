@@ -90,4 +90,19 @@ The native Figma library is available at [OpenDesign Kit — Design System](http
 - The Figma file is on a Starter plan, which limits this file to three pages and one mode per variable collection. The Foundations, Components and Patterns pages fit within that limit.
 - The matching framework-free developer API is in [src/components.js](../src/components.js) and [src/components.css](../src/components.css), with usage guidance in [DEVELOPER-COMPONENTS.md](DEVELOPER-COMPONENTS.md).
 - The Figma library uses native Variables and component sets; component sets are named to match developer exports.
-- Code Connect records are not yet attached. The Figma MCP Starter-plan tool-call limit prevented further writes in this session; these additional families are implemented in code and specified here but are not yet represented as native Figma component sets.
+- The current linked Figma file contains the component and pattern sets listed above. Additional component families are not yet native sets in that file. The expanded local Figma plugin generator now defines 42 editable native component families (each with Default and Disabled variants and an exposed Label property); it must be run in a duplicate/new Figma file to materialize those sets.\n- Code Connect mappings are still not attached. The Figma MCP Starter-plan call limit blocked the required live-file reads and writes in this session; the repository-side generator and parity checks are complete, but the Figma file and Code Connect are not being represented as finished.
+
+
+## Current completion status
+
+| Layer | Status | Evidence |
+|---|---|---|
+| Developer API | Implemented | 42 framework-free exports in `src/components.js` |
+| Interactive examples | Implemented | [Component Families](../examples/component-families.html) and [Extended Components](../examples/extended-components.html) |
+| Shared visual tokens | Implemented | [CSS tokens](../src/design-tokens.css) and [component styles](../src/components.css) |
+| Figma native library (linked file) | Partial | 18 documented component/pattern sets across the existing three pages |
+| Figma native library (generator) | Prepared, not run in the linked file | [Native builder](../figma/native-component-builder/README.md) defines 42 component families |
+| Code Connect | Pending | Requires live Figma node IDs and an available Figma MCP write allowance |
+| CI contract checks | Implemented | `scripts/validate_components.py` plus JavaScript syntax and local-link checks |
+
+The plugin generator is an editable Figma Design plugin, not a remote API shortcut. Run it in a duplicate or new Design file first: it replaces only its own `ODK ·` pages and creates a 42-family component library with two state variants per family. The existing linked library is not silently modified by a GitHub commit.
