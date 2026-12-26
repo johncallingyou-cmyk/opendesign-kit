@@ -100,7 +100,7 @@ The native Figma library is available at [OpenDesign Kit — Design System](http
 | Developer API | Implemented | 42 framework-free exports in `src/components.js` |
 | Interactive examples | Implemented | [Component Families](../examples/component-families.html) and [Extended Components](../examples/extended-components.html) |
 | Shared visual tokens | Implemented | [CSS tokens](../src/design-tokens.css) and [component styles](../src/components.css) |
-| Figma native library (linked file) | Partial | 18 documented component/pattern sets across the existing three pages |
+| Figma native library (linked file) | Partial | 19 documented component/pattern sets across the existing three pages |
 | Figma native library (generator) | Prepared, not run in the linked file | [Native builder](../figma/native-component-builder/README.md) defines 42 component families |
 | Code Connect | Pending | Requires live Figma node IDs and an available Figma MCP write allowance |
 | CI contract checks | Implemented | `scripts/validate_components.py` plus JavaScript syntax and local-link checks |
