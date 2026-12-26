@@ -423,3 +423,31 @@ h1 {
 @media(max-width:900px){.kit-hero-grid{grid-template-columns:1fr;gap:10px;padding-block:58px}.kit-hero-copy{max-width:700px}.kit-hero-art{width:min(620px,100%);margin-inline:auto}.kit-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kit-principles{gap:35px}.kit-nav{gap:14px}.kit-nav a{font-size:11px}}
 @media(max-width:620px){.kit-header{min-height:unset;flex-wrap:wrap;padding-block:15px}.kit-nav{order:3;width:100%;justify-content:space-between;overflow-x:auto;padding:5px 0}.kit-nav a{white-space:nowrap}.kit-github{margin-left:auto}.kit-hero-grid{min-height:unset;padding-block:48px 40px}.kit-hero h1{font-size:clamp(2.7rem,12vw,4rem)}.kit-hero-copy>p{font-size:var(--font-size-base)}.kit-hero-meta{gap:12px}.kit-hero-art{padding-inline:0}.art-window-body{min-height:260px}.art-float-top{right:-2px}.art-float{padding:8px 10px;font-size:9px}.kit-strip-inner{justify-content:flex-start;padding-block:17px}.kit-strip-inner>span{width:100%}.kit-section,.kit-template-band,.kit-principles{padding-block:65px}.kit-section-head{align-items:flex-start;flex-direction:column;gap:15px}.kit-section-head h2,.kit-principles h2{font-size:2.45rem}.kit-library-grid{gap:10px}.kit-library-card{padding:12px}.kit-card-preview{height:85px}.kit-library-card p{min-height:54px}.kit-template-grid{grid-template-columns:1fr}.template-thumb{height:190px}.kit-principles{grid-template-columns:1fr;gap:30px}.kit-cta-inner{align-items:flex-start;flex-direction:column;padding-block:45px}.kit-footer{align-items:flex-start;flex-direction:column;padding-block:24px}.kit-footer>div{flex-wrap:wrap}.kit-footer>p{margin:0}}
 @media(prefers-reduced-motion:reduce){.kit-library-card{transition:none}}
+
+
+/* Expanded component patterns */
+.badge{display:inline-flex;align-items:center;min-height:26px;padding:4px 10px;border:1px solid transparent;border-radius:var(--radius-pill);font-size:var(--font-size-xs);font-weight:700;line-height:1.2}
+.badge-neutral{color:#475569;background:#f1f5f9;border-color:#e2e8f0}
+.badge-success{color:#166534;background:#dcfce7;border-color:#bbf7d0}
+.badge-warning{color:#92400e;background:#fef3c7;border-color:#fde68a}
+.badge-danger{color:#991b1b;background:#fee2e2;border-color:#fecaca}
+.badge-info{color:#1e40af;background:#dbeafe;border-color:#bfdbfe}
+.alert-stack{display:grid;gap:12px;margin-top:var(--space-4)}
+.alert{display:grid;gap:3px;padding:14px 16px;border:1px solid;border-left-width:4px;border-radius:var(--radius-control);font-size:var(--font-size-sm)}
+.alert strong{font-weight:750}
+.alert-info{color:#1e40af;background:#eff6ff;border-color:#bfdbfe}
+.alert-success{color:#166534;background:#f0fdf4;border-color:#bbf7d0}
+.alert-warning{color:#92400e;background:#fffbeb;border-color:#fde68a}
+.alert-danger{color:#991b1b;background:#fef2f2;border-color:#fecaca}
+.accordion-list{display:grid;gap:10px;margin-top:var(--space-4)}
+.accordion{overflow:hidden;border:1px solid var(--color-border);border-radius:var(--radius-control);background:var(--color-surface)}
+.accordion summary{position:relative;padding:16px 48px 16px 18px;font-weight:700;cursor:pointer;list-style:none}
+.accordion summary::-webkit-details-marker{display:none}
+.accordion summary::after{content:"+";position:absolute;right:18px;top:12px;color:var(--color-primary);font-size:1.35rem}
+.accordion[open] summary::after{content:"−"}
+.accordion>p{margin:0;padding:0 18px 18px;color:var(--color-muted);font-size:var(--font-size-sm)}
+.tooltip-wrap{position:relative;display:inline-flex}
+.tooltip-bubble{position:absolute;z-index:2;left:50%;bottom:calc(100% + 10px);width:max-content;max-width:220px;padding:8px 11px;border-radius:8px;background:#172033;color:#fff;font-size:var(--font-size-xs);line-height:1.4;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,4px);transition:opacity 140ms ease,transform 140ms ease}
+.tooltip-wrap:hover .tooltip-bubble,.tooltip-wrap:focus-within .tooltip-bubble{opacity:1;visibility:visible;transform:translate(-50%,0)}
+@media(max-width:720px){.tooltip-bubble{left:0;transform:translate(0,4px)}.tooltip-wrap:hover .tooltip-bubble,.tooltip-wrap:focus-within .tooltip-bubble{transform:translate(0,0)}}
+@media(prefers-reduced-motion:reduce){.tooltip-bubble{transition:none}}
