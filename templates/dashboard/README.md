@@ -1,5 +1,26 @@
 # Dashboard Template
 
-A dashboard starter for data-heavy applications.
+A responsive analytics dashboard starter built with the shared OpenDesign Kit stylesheet.
 
-Prioritise clear information hierarchy, readable metrics, and responsive layouts.
+## Preview
+
+Open [index.html](index.html) directly in a browser.
+
+## Sections included
+
+- Sidebar navigation with a compact mobile layout
+- Welcome/header area and primary action
+- Summary metric cards
+- CSS-only illustrative bar chart
+- Project health summary
+- Responsive recent-projects table
+
+## Customize
+
+1. Replace the Atlas name, navigation items, and sample content.
+2. Connect the metric cards and chart to your own data source.
+3. Replace the illustrative chart with a charting solution if your product needs interactive data visualization.
+4. Implement real navigation, permissions, and actions.
+5. Test the table and navigation with keyboard and assistive technologies.
+
+All displayed names, metrics, chart values, and project records are sample content only. The template is a static UI starter and includes no API, authentication, persistence, or live analytics.
