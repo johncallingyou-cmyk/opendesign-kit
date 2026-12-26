@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://johncallingyou-cmyk.github.io/opendesign-kit/sitemap.xml
