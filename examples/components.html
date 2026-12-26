@@ -19,7 +19,7 @@
 </head>
 <body>
   <header class="container site-nav">
-    <a class="brand" href="../index.html" aria-label="OpenDesign Kit home">◈ OpenDesign Kit</a>
+    <a class="brand" href="../index.html" aria-label="OpenDesign Kit home">OpenDesign Kit</a>
     <nav class="nav-links" aria-label="Main navigation">
       <a href="../index.html">Home</a>
       <a href="#playground">Playground</a>
@@ -34,8 +34,8 @@
   <main class="container">
     <section class="hero" style="padding-bottom:32px">
       <div class="eyebrow">Component library · v0.2 preview</div>
-      <h1>Reusable, ready-to-adapt components.</h1>
-      <p class="lead">Explore working HTML and CSS patterns. Copy the markup, customize the design tokens, and adapt each example to your product.</p>
+      <h1>Components that just work.</h1>
+      <p class="lead">Browse the patterns. Try them live. Take what you need.</p>
     </section>
 
     <section class="playground-shell" id="playground" aria-labelledby="playground-title">
@@ -296,5 +296,7 @@
     });
   </script>
   <a class="back-to-top" href="#" aria-label="Back to top">↑</a>
-</body>
+<script>
+(()=>{document.querySelectorAll('main > .demo-section').forEach((section)=>{const code=section.querySelectorAll(':scope > pre.component-code');code.forEach((pre,index)=>{const details=document.createElement('details');details.className='code-disclosure';const summary=document.createElement('summary');summary.textContent='View code';details.append(summary);pre.parentNode.insertBefore(details,pre);details.append(pre);});});})();
+</script></body>
 </html>
