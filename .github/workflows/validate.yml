@@ -26,3 +26,5 @@ jobs:
           node-version: "22"
       - name: Check Figma plugin JavaScript syntax
         run: node --check figma/native-component-builder/code.js && node --check src/components.js
+      - name: Check component API parity
+        run: python scripts/validate_components.py
