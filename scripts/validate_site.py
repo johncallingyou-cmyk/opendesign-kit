@@ -6,6 +6,8 @@ from urllib.parse import unquote, urlsplit
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+# GitHub Pages serves this repository beneath /opendesign-kit/.
+SITE_BASE_PATH = "/opendesign-kit/"
 HTML_FILES = sorted(ROOT.rglob("*.html"))
 ERRORS = []
 
@@ -48,7 +50,13 @@ for source, parser in pages.items():
         if parts.scheme or parts.netloc:
             continue
         target_text = unquote(parts.path)
-        target = (source.parent / target_text).resolve() if target_text else source
+        if target_text.startswith(SITE_BASE_PATH):
+            target_text = target_text[len(SITE_BASE_PATH):]
+            target = (ROOT / target_text).resolve() if target_text else ROOT
+        elif target_text.startswith("/"):
+            target = (ROOT / target_text.lstrip("/")).resolve()
+        else:
+            target = (source.parent / target_text).resolve() if target_text else source
         if not target.exists():
             ERRORS.append(f"{source.relative_to(ROOT)}: broken {attr}={raw!r}")
             continue
