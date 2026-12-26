@@ -8,7 +8,7 @@ It generates:
 
 The plugin only rebuilds pages whose names start with the exact generated page names above. It leaves all other pages in the file alone. It reuses existing OpenDesign Kit variable collections and updates missing token values; rerunning rebuilds only its two generated pages.
 
-## Run in Figma
+## Native Figma file\n\nThe generated, editable library is now available here: [OpenDesign Kit — Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf). It includes the Foundations, Components and Patterns pages. The local plugin below remains an optional generator for another Figma file.\n\n## Run in Figma
 
 1. Download this repository or open the `figma/native-component-builder` folder locally.
 2. Open the Figma desktop app and a Figma Design file where you want the library.
