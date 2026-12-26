@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Live, reusable button, card, form, and navigation examples from OpenDesign Kit.">
+  <title>Components — OpenDesign Kit</title>
+  <link rel="stylesheet" href="../src/styles.css">
+</head>
+<body>
+  <header class="container site-nav">
+    <a class="brand" href="index.html" aria-label="OpenDesign Kit home">◈ OpenDesign Kit</a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="#buttons">Buttons</a>
+      <a href="#cards">Cards</a>
+      <a href="#forms">Forms</a>
+      <a href="#navigation">Navigation</a>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero" style="padding-bottom:32px">
+      <div class="eyebrow">Component library · v0.2 preview</div>
+      <h1>Reusable, ready-to-adapt components.</h1>
+      <p class="lead">Explore working HTML and CSS patterns. Copy the markup, customize the design tokens, and adapt each example to your product.</p>
+    </section>
+
+    <section class="demo-section" id="buttons" aria-labelledby="buttons-title">
+      <h2 id="buttons-title">Buttons</h2>
+      <p>Use clear labels and choose a visual style that matches the action's importance.</p>
+      <div class="demo-row">
+        <button class="button button-primary" type="button">Primary action</button>
+        <button class="button button-secondary" type="button">Secondary</button>
+        <button class="button button-quiet" type="button">Quiet action</button>
+        <button class="button button-danger" type="button">Destructive</button>
+        <button class="button button-secondary" type="button" disabled>Disabled</button>
+      </div>
+      <pre class="component-code"><code>&lt;button class="button button-primary" type="button"&gt;Save changes&lt;/button&gt;
+&lt;a class="button button-secondary" href="/docs"&gt;View docs&lt;/a&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="cards" aria-labelledby="cards-title">
+      <h2 id="cards-title">Cards</h2>
+      <p>Keep each card focused on one subject, with a meaningful heading and concise supporting text.</p>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">01</div>
+          <h3>Simple card</h3>
+          <p>A clean container for a feature, short update, or piece of supporting information.</p>
+        </article>
+        <article class="card card-featured">
+          <div class="card-kicker">Recommended</div>
+          <h3>Featured card</h3>
+          <p>Use a restrained accent to bring attention to one important option or piece of content.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon" aria-hidden="true">↗</div>
+          <h3>Action card</h3>
+          <p>Pair a short description with a clear next step when the content has a natural action.</p>
+          <div class="demo-row"><a class="button button-secondary" href="#forms">Explore form</a></div>
+        </article>
+      </div>
+      <pre class="component-code"><code>&lt;article class="card"&gt;
+  &lt;h3&gt;Card title&lt;/h3&gt;
+  &lt;p&gt;A short description of the content.&lt;/p&gt;
+&lt;/article&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="forms" aria-labelledby="forms-title">
+      <h2 id="forms-title">Forms</h2>
+      <p>This example uses native browser validation and a small success message. No external JavaScript library is required.</p>
+      <form id="demo-form">
+        <div class="field">
+          <label for="demo-name">Your name</label>
+          <input id="demo-name" name="name" type="text" autocomplete="name" placeholder="Alex Morgan" required minlength="2">
+        </div>
+        <div class="field">
+          <label for="demo-email">Email address</label>
+          <input id="demo-email" name="email" type="email" autocomplete="email" placeholder="alex@example.com" required>
+          <span class="field-hint">Use a valid email address to try the form.</span>
+        </div>
+        <div class="demo-row">
+          <button class="button button-primary" type="submit">Submit example</button>
+          <button class="button button-secondary" type="reset">Reset</button>
+        </div>
+        <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
+      <pre class="component-code"><code>&lt;div class="field"&gt;
+  &lt;label for="email"&gt;Email address&lt;/label&gt;
+  &lt;input id="email" name="email" type="email" required&gt;
+&lt;/div&gt;</code></pre>
+    </section>
+
+    <section class="demo-section" id="navigation" aria-labelledby="navigation-title">
+      <h2 id="navigation-title">Navigation</h2>
+      <p>Use a labelled navigation landmark and descriptive links. This simple pattern wraps naturally on smaller screens.</p>
+      <nav class="demo-nav" aria-label="Example section navigation">
+        <a class="brand" href="#navigation">Acme Studio</a>
+        <div class="demo-nav-links">
+          <a href="#buttons">Work</a>
+          <a href="#cards">About</a>
+          <a href="#forms">Contact</a>
+        </div>
+      </nav>
+      <pre class="component-code"><code>&lt;nav aria-label="Main navigation"&gt;
+  &lt;a href="/work"&gt;Work&lt;/a&gt;
+  &lt;a href="/about"&gt;About&lt;/a&gt;
+&lt;/nav&gt;</code></pre>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector("#demo-form");
+    const message = document.querySelector("#form-message");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const name = form.elements.name.value.trim();
+      message.textContent = `Thanks, ${name}! The example form was submitted locally.`;
+      message.dataset.state = "success";
+    });
+    form.addEventListener("reset", () => {
+      message.textContent = "";
+      message.removeAttribute("data-state");
+    });
+  </script>
+</body>
+</html>
