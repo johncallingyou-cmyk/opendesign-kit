@@ -1,31 +1,68 @@
-// Optional local Figma plugin generator for a fresh Figma Design file.
-// The main, fully authored library is at https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf
-const C={ink:"#172033",muted:"#657089",line:"#DCE3ED",canvas:"#F5F7FB",white:"#FFFFFF",primary:"#4F46E5",hover:"#4338CA",soft:"#EEF0FF",success:"#15803D",successSoft:"#DCFCE7",warning:"#A16207",warningSoft:"#FEF3C7",danger:"#B91C1C",dangerSoft:"#FEE2E2"};
-const rgb=h=>{const s=h.replace("#","");return{r:parseInt(s.slice(0,2),16)/255,g:parseInt(s.slice(2,4),16)/255,b:parseInt(s.slice(4,6),16)/255};};
-const solid=h=>[{type:"SOLID",color:rgb(h)}];
-async function text(parent,value,size=14,color=C.ink,weight="Regular"){const n=figma.createText();n.fontName={family:"Inter",style:weight};await figma.loadFontAsync(n.fontName);n.characters=value;n.fontSize=size;n.fills=solid(color);n.textAutoResize="WIDTH_AND_HEIGHT";parent.appendChild(n);return n;}
-function auto(parent,name,dir="VERTICAL"){const f=figma.createFrame();f.name=name;f.layoutMode=dir;f.primaryAxisSizingMode="AUTO";f.counterAxisSizingMode="AUTO";f.itemSpacing=10;f.paddingTop=16;f.paddingBottom=16;f.paddingLeft=16;f.paddingRight=16;f.fills=[];parent.appendChild(f);return f;}
-function getOrCreateCollection(name){const existing=figma.variables.getLocalVariableCollections();let c=existing.find(x=>x.name===name);if(!c){c=figma.variables.createVariableCollection(name);c.renameMode(c.modes[0].modeId,"Value");}return c;}
-function token(collection,name,value,type="COLOR",scope=[]){let v=figma.variables.getLocalVariables().find(x=>x.name===name);if(!v){v=figma.variables.createVariable(name,collection,type);v.setValueForMode(collection.modes[0].modeId,type==="COLOR"?{...rgb(value),a:1}:value);}v.scopes=scope;if(type==="COLOR")v.setVariableCodeSyntax("WEB","var(--odk-"+name.replace(/[\/]+/g,"-").toLowerCase()+")");return v;}
-async function run(){
- const existing=figma.root.children.map(p=>p.name);
- if(existing.includes("ODK · Foundations")||existing.includes("ODK · Components"))throw new Error("ODK pages already exist. Use the main library file or remove the previous generated pages first.");
- const colors=getOrCreateCollection("ODK / Color");
- const palette=[["color/brand/primary",C.primary,["FRAME_FILL","SHAPE_FILL"]],["color/brand/hover",C.hover,["FRAME_FILL","SHAPE_FILL"]],["color/brand/subtle",C.soft,["FRAME_FILL","SHAPE_FILL"]],["color/text/primary",C.ink,["TEXT_FILL"]],["color/text/secondary",C.muted,["TEXT_FILL"]],["color/border/default",C.line,["STROKE_COLOR"]],["color/surface/canvas",C.canvas,["FRAME_FILL"]],["color/surface/default",C.white,["FRAME_FILL"]],["color/status/success",C.success,["TEXT_FILL"]],["color/status/success-subtle",C.successSoft,["FRAME_FILL"]],["color/status/warning",C.warning,["TEXT_FILL"]],["color/status/warning-subtle",C.warningSoft,["FRAME_FILL"]],["color/status/danger",C.danger,["TEXT_FILL"]],["color/status/danger-subtle",C.dangerSoft,["FRAME_FILL"]]];
- const vars={};for(const [name,value,scope] of palette)vars[name]=token(colors,name,value,"COLOR",scope);
- const spacing=getOrCreateCollection("ODK / Spacing");for(const n of [4,8,12,16,24,32,40,48,64])token(spacing,"space/"+n,n,"FLOAT",["GAP"]);
- const radius=getOrCreateCollection("ODK / Radius");for(const n of [4,8,12,16,24,999])token(radius,"radius/"+(n===999?"pill":n),n,"FLOAT",["CORNER_RADIUS"]);
- const foundation=figma.createPage();foundation.name="ODK · Foundations";await figma.setCurrentPageAsync(foundation);
- const cover=auto(foundation,"ODK / Foundations","VERTICAL");cover.x=40;cover.y=40;cover.fills=solid(C.canvas);await text(cover,"OPENDESIGN KIT / FOUNDATIONS",12,C.primary,"Bold");await text(cover,"Shared design language",32,C.ink,"Bold");await text(cover,"Color · spacing · radius · typography",14,C.muted);
- const swatches=auto(foundation,"Semantic colors","VERTICAL");swatches.x=40;swatches.y=cover.y+cover.height+24;await text(swatches,"Semantic color palette",20,C.ink,"Bold");
- for(let i=0;i<palette.length;i+=4){const row=auto(swatches,"Swatch row","HORIZONTAL");for(const [name,value] of palette.slice(i,i+4)){const card=auto(row,name,"VERTICAL");const r=figma.createRectangle();r.resize(100,48);r.cornerRadius=8;r.fills=solid(value);card.appendChild(r);await text(card,name.split("/").slice(-1)[0],11,C.ink,"Medium");await text(card,value,10,C.muted);}}
- const components=figma.createPage();components.name="ODK · Components";await figma.setCurrentPageAsync(components);
- const header=auto(components,"ODK / Components","VERTICAL");header.x=40;header.y=40;header.fills=solid(C.canvas);await text(header,"OPENDESIGN KIT / NATIVE COMPONENTS",12,C.primary,"Bold");await text(header,"Reusable components",30,C.ink,"Bold");await text(header,"Auto Layout · named variants · editable component sets",14,C.muted);
- let y=header.height+72;const created=[];
- async function button(type,size,state){const h={Small:32,Medium:40,Large:48}[size],pad={Small:12,Medium:16,Large:20}[size];const c=figma.createComponent();c.name="Size="+size+", State="+state;c.layoutMode="HORIZONTAL";c.primaryAxisSizingMode="AUTO";c.counterAxisSizingMode="FIXED";c.resize(140,h);c.primaryAxisAlignItems="CENTER";c.counterAxisAlignItems="CENTER";c.paddingLeft=pad;c.paddingRight=pad;c.cornerRadius=8;let bg=type==="Primary"?C.primary:C.white,fg=type==="Primary"?C.white:C.ink;if(state==="Hover")bg=C.hover;if(state==="Disabled"){bg="#F1F3F6";fg="#9299A8";}c.fills=state==="Disabled"?solid(bg):[figma.variables.setBoundVariableForPaint({type:"SOLID",color:rgb(bg)},"color",vars[type==="Primary"?(state==="Hover"?"color/brand/hover":"color/brand/primary"):"color/surface/default"])];if(type==="Secondary"){c.strokes=[{type:"SOLID",color:rgb(C.line)}];c.strokeWeight=1;}const label=await text(c,type+" action",size==="Large"?16:size==="Small"?12:14,fg,"Semi Bold");const prop=c.addComponentProperty("Label","TEXT",type+" action");label.componentPropertyReferences={characters:prop};return c;}
- for(const type of ["Primary","Secondary"]){const variants=[];for(const size of ["Small","Medium","Large"])for(const state of ["Default","Hover","Focus","Disabled"])variants.push(await button(type,size,state));const set=figma.combineAsVariants(variants,components);set.name="Button / "+type;set.description="Action button. Properties: Size, State and Label.";set.x=40;set.y=y;variants.forEach((v,i)=>{v.x=(i%4)*150;v.y=Math.floor(i/4)*52;});set.resize(600,Math.ceil(variants.length/4)*52);created.push(set.id);y+=160;}
- const badges=[];for(const [tone,bg,fg] of [["Neutral",C.canvas,C.ink],["Success",C.successSoft,C.success],["Warning",C.warningSoft,C.warning],["Danger",C.dangerSoft,C.danger]]){const c=figma.createComponent();c.name="Tone="+tone;c.layoutMode="HORIZONTAL";c.primaryAxisSizingMode="AUTO";c.counterAxisSizingMode="AUTO";c.paddingLeft=10;c.paddingRight=10;c.paddingTop=6;c.paddingBottom=6;c.cornerRadius=999;c.fills=solid(bg);const label=await text(c,tone,12,fg,"Medium");const prop=c.addComponentProperty("Label","TEXT",tone);label.componentPropertyReferences={characters:prop};badges.push(c);}
- const badgeSet=figma.combineAsVariants(badges,components);badgeSet.name="Badge";badgeSet.description="Status label. Property: Tone.";badgeSet.x=40;badgeSet.y=y;badges.forEach((v,i)=>{v.x=i*90;v.y=0;});badgeSet.resize(360,40);created.push(badgeSet.id);
- return {foundationPageId:foundation.id,componentsPageId:components.id,componentSetIds:created,variables:palette.length+9+6};
+// OpenDesign Kit — Native Figma Component Builder
+// Generates editable native Figma pages, variables, text styles and component sets.
+const C = {
+  ink: "#172033", muted: "#657089", line: "#DCE3ED", canvas: "#F5F7FB",
+  white: "#FFFFFF", primary: "#4F46E5", primaryHover: "#4338CA",
+  primarySoft: "#EEF0FF", success: "#15803D", successSoft: "#DCFCE7",
+  warning: "#A16207", warningSoft: "#FEF3C7", danger: "#B91C1C",
+  dangerSoft: "#FEE2E2", info: "#0369A1", infoSoft: "#E0F2FE"
+};
+function rgb(hex) { const h=hex.replace("#",""); return {r:parseInt(h.slice(0,2),16)/255,g:parseInt(h.slice(2,4),16)/255,b:parseInt(h.slice(4,6),16)/255}; }
+function solid(hex) { return [{type:"SOLID",color:rgb(hex)}]; }
+async function textNode(parent, value, size=14, color=C.ink, weight="Regular") {
+  const t=figma.createText(); t.fontName={family:"Inter",style:weight}; await figma.loadFontAsync(t.fontName);
+  t.characters=value; t.fontSize=size; t.fills=solid(color); t.textAutoResize="WIDTH_AND_HEIGHT"; parent.appendChild(t); return t;
 }
-const result=await run();figma.closePlugin("OpenDesign Kit generated. See created pages and component sets.");return result;
+function frame(parent,name,opts={}) {
+  const f=figma.createFrame(); f.name=name; f.fills=opts.fill?solid(opts.fill):[];
+  f.strokes=opts.stroke?[{type:"SOLID",color:rgb(opts.stroke)}]:[];
+  f.strokeWeight=opts.stroke?1:0; f.cornerRadius=opts.radius??12;
+  f.layoutMode=opts.direction==="vertical"?"VERTICAL":"HORIZONTAL";
+  f.primaryAxisSizingMode="AUTO"; f.counterAxisSizingMode="AUTO";
+  f.primaryAxisAlignItems=opts.align??"MIN"; f.counterAxisAlignItems="CENTER";
+  f.itemSpacing=opts.gap??8; f.paddingTop=opts.py??12; f.paddingBottom=opts.py??12;
+  f.paddingLeft=opts.px??14; f.paddingRight=opts.px??14;
+  parent.appendChild(f); return f;
+}
+function pageWithName(name) {
+  const p=figma.createPage(); p.name=name; return p;
+}
+async function addColorVariables() {
+  const existing = await figma.variables.getLocalVariablesAsync();
+  const byName = new Map(existing.map(v=>[v.name,v]));
+  async function collection(name, entries, type) {
+    let col=(await figma.variables.getLocalVariableCollectionsAsync()).find(x=>x.name===name);
+    if(!col) col=figma.variables.createVariableCollection(name);
+    const result={};
+    for(const [token,value] of entries) {
+      let v=byName.get(token);
+      if(!v || v.variableCollectionId!==col.id) {
+        v=figma.variables.createVariable(token,col,type);
+        const mode=col.defaultModeId;
+        v.setValueForMode(mode,type==="COLOR"?{...rgb(value),a:1}:value);
+      }
+      result[token]=v;
+    }
+    return result;
+  }
+  const colors=[
+    ["color/brand/primary",C.primary],["color/brand/primary-hover",C.primaryHover],
+    ["color/brand/primary-subtle",C.primarySoft],["color/text/primary",C.ink],
+    ["color/text/secondary",C.muted],["color/border/default",C.line],
+    ["color/surface/canvas",C.canvas],["color/surface/default",C.white],
+    ["color/status/success",C.success],["color/status/success-subtle",C.successSoft],
+    ["color/status/warning",C.warning],["color/status/warning-subtle",C.warningSoft],
+    ["color/status/danger",C.danger],["color/status/danger-subtle",C.dangerSoft],
+    ["color/status/info",C.info],["color/status/info-subtle",C.infoSoft]
+  ];
+  const spaces=[0,4,8,12,16,20,24,32,40,48,64,80].map(n=>["space/"+n,n]);
+  const radii=[4,8,12,16,24,999].map(n=>["radius/"+(n===999?"pill":n),n]);
+  const colorVars=await collection("OpenDesign Kit · Color",colors,"COLOR");
+  await collection("OpenDesign Kit · Spacing",spaces,"FLOAT");
+  await collection("OpenDesign Kit · Radius",radii,"FLOAT");
+  return colorVars;
+}
+function boundPaint(hex, variable) {
+  const paint={type:"SOLID",color:rgb(hex)};
+  return variable?figma.variables.setBoundVariableForPaint(paint,"color",variable):paint;
+}
