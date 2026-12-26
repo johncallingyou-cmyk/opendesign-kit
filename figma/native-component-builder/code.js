@@ -191,4 +191,4 @@ async function run(){
   await figma.setCurrentPageAsync(patterns);await buildPatterns(patterns);
   return {pages:[foundations.id,components.id,patterns.id],foundationFrameId:foundationId,componentSets:result.sets,componentSetCount:result.sets.length,variantCount:result.sets.reduce((n,s)=>n+s.variants,0),note:"This plugin creates native editable component sets in the current Figma file. Run it in a duplicate or new file first; it replaces only pages named with the ODK · prefix."};
 }
-return await run();
+run().then(result=>figma.closePlugin('OpenDesign Kit created '+result.componentSetCount+' component sets and '+result.variantCount+' variants.')).catch(error=>figma.closePlugin('OpenDesign Kit builder failed: '+error.message));
