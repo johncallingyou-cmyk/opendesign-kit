@@ -1,0 +1,1 @@
+# Dashboard template\n\nSuggested dashboard structure: page header, key metric cards, primary data region, and secondary activity panel. This folder is a placeholder for future examples.\n
