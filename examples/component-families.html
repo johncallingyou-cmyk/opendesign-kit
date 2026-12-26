@@ -49,7 +49,7 @@ mount("date",DateTimeField({label:"Choose a date",type:"date"}));mount("time",Da
 mount("upload",FileUpload({label:"Choose files or drop them here",multiple:true,onChange:files=>document.getElementById("file-value").textContent=files.length+" file(s) selected"}));
 mount("list",List({items:[{label:"Design foundations",description:"Tokens, type and spacing"},{label:"Reusable components",description:"States and interaction contracts"},{label:"Responsive patterns",description:"Desktop, tablet and mobile"}]}));
 mount("meter",Meter({label:"Storage used",value:72,max:100,low:30,high:85,optimum:20}));
-mount("carousel",Carousel({label:"Getting started",items:[{label:"Discover",content:"<strong>Discover</strong> — map the user need and the product context."},{label:"Design",content:"Design a clear component anatomy and its important states."},{label:"Build",content:"Implement semantic HTML, responsive styles and documented behaviour."}]}));
+mount("carousel",Carousel({label:"Getting started",items:[{label:"Discover",content:"Discover — map the user need and the product context."},{label:"Design",content:"Design a clear component anatomy and its important states."},{label:"Build",content:"Implement semantic HTML, responsive styles and documented behaviour."}]}));
 mount("popover",Popover({label:"What is this?",content:"A popover presents contextual information or a small task without navigating away."}));
 mount("tooltip",Tooltip({label:"Keyboard accessible hint",content:"This uses the browser's native title tooltip."}));mount("tooltip",Spinner({label:"Loading sample"}));
 mount("feedback",Badge({label:"Ready",tone:"success"}));mount("feedback",Alert({title:"All changes saved",message:"Your component examples are up to date.",tone:"success"}));
