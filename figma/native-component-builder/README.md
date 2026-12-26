@@ -6,7 +6,7 @@ It generates:
 - `ODK · 01 Foundations`: native color, spacing and radius Variables, color swatches, typography samples and spacing references.
 - `ODK · 02 Components`: native component sets with Auto Layout and named variants for Buttons (type × size × state), Badges (tone) and Text fields (state).
 
-The plugin only rebuilds pages whose names start with the exact generated page names above. It leaves all other pages in the file alone. It creates OpenDesign Kit variable collections; do not run repeatedly unless you want those collections regenerated.
+The plugin only rebuilds pages whose names start with the exact generated page names above. It leaves all other pages in the file alone. It reuses existing OpenDesign Kit variable collections and updates missing token values; rerunning rebuilds only its two generated pages.
 
 ## Run in Figma
 
