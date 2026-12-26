@@ -20,3 +20,9 @@ jobs:
           python-version: "3.x"
       - name: Check local links and HTML anchors
         run: python scripts/validate_site.py
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Figma plugin JavaScript syntax
+        run: node --check figma/native-component-builder/code.js
