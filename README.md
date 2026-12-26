@@ -11,7 +11,7 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 - **Design tokens:** [Customize the visual foundations](documentation/design-tokens.html)
 - **Getting started:** [Set up and use the library](documentation/getting-started.md)
 - **Component playground:** [Try interactive examples](examples/components.html)
-- **Designer resources:** [Download Figma-ready SVGs, layouts and design tokens](designers/index.html)
+- **Designer resources:** [Download Figma-ready SVGs, layouts and design tokens](designers/index.html)\n- **Native Figma library:** [Generate editable Figma Variables and component sets](figma/native-component-builder/README.md)\n- **Shared developer tokens:** [CSS design tokens](src/design-tokens.css)
 - **Component authoring:** [Add a reusable pattern](documentation/component-authoring.md)
 - **Contributing:** [How to contribute](CONTRIBUTING.md)
 

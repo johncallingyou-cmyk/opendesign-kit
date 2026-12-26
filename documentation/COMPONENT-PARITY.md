@@ -71,3 +71,4 @@ OpenDesign Kit maintains one component contract across design and implementation
 - WAI-ARIA Authoring Practices: https://www.w3.org/WAI/ARIA/apg/patterns/
 
 This is a curated, product-useful baseline, not a claim to include every component ever published on the internet. Platform-specific system UI, niche enterprise widgets and highly specialized domain components should be added when a real use case requires them.
+\n\n## Native Figma generation\n\nThe repository includes a local Figma plugin at [figma/native-component-builder](../figma/native-component-builder/README.md). It creates native Figma Variables and Auto Layout component sets for Buttons, Badges and Text fields. The generator is the initial native component foundation; the broader component catalogue remains the coverage and interaction reference. The developer token export is [src/design-tokens.css](../src/design-tokens.css).\n
