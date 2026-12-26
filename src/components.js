@@ -31,3 +31,61 @@ export function Dialog({title="Dialog",message="",confirmLabel="Confirm",cancelL
 export function Drawer({title="Details",content="",placement="right",onClose}={}){const wrap=el("div",`odk-drawer odk-drawer--${placement}`),scrim=el("button","odk-drawer__scrim",{"aria-label":"Close panel",type:"button"}),panel=el("aside","odk-drawer__panel",{role:"dialog","aria-modal":"true","aria-label":title});const close=Button({label:"Close ×",variant:"secondary"});close.addEventListener("click",()=>{wrap.remove();onClose?.();});scrim.addEventListener("click",()=>{wrap.remove();onClose?.();});panel.append(close,el("h2","",{text:title}),el("p","",{text:content}));wrap.append(scrim,panel);return wrap;}
 export function Rating({value=0,max=5,onChange}={}){const group=el("div","odk-rating");group.setAttribute("role","group");group.setAttribute("aria-label","Rating");for(let i=1;i<=max;i++){const b=el("button","odk-rating__star",{type:"button","aria-label":i+" of "+max+" stars","aria-pressed":String(i===value),text:i<=value?"★":"☆"});b.addEventListener("click",()=>{onChange?.(i);group.querySelectorAll("button").forEach((x,j)=>{x.textContent=j<i?"★":"☆";x.setAttribute("aria-pressed",String(j+1===i));});});group.append(b);}return group;}
 export function Stepper({value=1,min=1,max=99,onChange}={}){const w=el("div","odk-stepper"),out=el("output","",{text:String(value)}),minus=Button({label:"−",variant:"secondary",ariaLabel:"Decrease"}),plus=Button({label:"+",variant:"secondary",ariaLabel:"Increase"});minus.addEventListener("click",()=>{value=Math.max(min,value-1);out.textContent=String(value);onChange?.(value);});plus.addEventListener("click",()=>{value=Math.min(max,value+1);out.textContent=String(value);onChange?.(value);});w.append(minus,out,plus);return w;}
+
+/* Additional parity components: navigation, advanced inputs, media and utility patterns. */
+export function Breadcrumbs({items=[],label="Breadcrumb"}={}){
+  const nav=el("nav","odk-breadcrumbs",{"aria-label":label}),list=el("ol","odk-breadcrumbs__list");
+  items.forEach((item,index)=>{const li=el("li","odk-breadcrumbs__item");if(item.href&&index!==items.length-1)li.append(el("a","",{"href":item.href,text:item.label}));else li.append(el("span","",{"aria-current":index===items.length-1?"page":null,text:item.label}));list.append(li);});
+  nav.append(list);return nav;
+}
+export function SearchField({label="Search",placeholder="Search…",value="",onSearch,onClear}={}){
+  const wrap=el("div","odk-search"),input=el("input","odk-input odk-search__input",{type:"search",placeholder,value,"aria-label":label});
+  if(onSearch)input.addEventListener("input",()=>onSearch(input.value));
+  const clear=el("button","odk-search__clear",{type:"button","aria-label":"Clear search",text:"×"});
+  clear.addEventListener("click",()=>{input.value="";input.focus();onSearch?.("");onClear?.();});
+  wrap.append(input,clear);return wrap;
+}
+export function DateTimeField({label="Date",type="date",value="",min,max,required=false,disabled=false,onChange}={}){
+  const wrap=el("div","odk-field"),input=el("input","odk-input",{type,value,min,max,required,disabled});
+  const fieldId=id("odk-date");input.id=fieldId;wrap.append(el("label","odk-field__label",{htmlFor:fieldId,text:label}),input);
+  if(onChange)input.addEventListener("change",()=>onChange(input.value));return wrap;
+}
+export function FileUpload({label="Upload files",accept,multiple=false,disabled=false,dropzone=true,onChange}={}){
+  const wrap=el("div",dropzone?"odk-upload odk-upload--drop":"odk-upload"),input=el("input","odk-upload__input",{type:"file",accept,multiple,disabled});
+  const text=el("span","odk-upload__label",{text:label}),list=el("ul","odk-upload__files");
+  const update=files=>{list.replaceChildren();Array.from(files||[]).forEach(file=>list.append(el("li","",{text:file.name+" · "+Math.round(file.size/1024)+" KB"})));onChange?.(Array.from(files||[]));};
+  input.addEventListener("change",()=>update(input.files));wrap.append(text,input,list);
+  if(dropzone&&!disabled){wrap.addEventListener("dragover",e=>{e.preventDefault();wrap.classList.add("is-dragover");});["dragleave","drop"].forEach(name=>wrap.addEventListener(name,e=>{e.preventDefault();wrap.classList.remove("is-dragover");}));wrap.addEventListener("drop",e=>{if(e.dataTransfer?.files?.length)update(e.dataTransfer.files);});}
+  return wrap;
+}
+export function List({items=[],ordered=false,interactive=false,onSelect}={}){
+  const list=el(ordered?"ol":"ul","odk-list");items.forEach((item,index)=>{const li=el("li","odk-list__item");const label=typeof item==="string"?item:item.label;const detail=typeof item==="string"?"":item.description;
+    if(interactive){const b=el("button","odk-list__action",{type:"button",text:label});b.addEventListener("click",()=>onSelect?.(item,index));li.append(b);}else li.append(el("span","",{text:label}));
+    if(detail)li.append(el("small","odk-list__detail",{text:detail}));list.append(li);});return list;
+}
+export function Meter({value=0,min=0,max=100,label="Value",low,high,optimum}={}){
+  const m=el("meter","odk-meter",{min,max,value,"aria-label":label});if(low!==undefined)m.setAttribute("low",low);if(high!==undefined)m.setAttribute("high",high);if(optimum!==undefined)m.setAttribute("optimum",optimum);return m;
+}
+export function Spinner({label="Loading",size="md"}={}){return el("span","odk-spinner odk-spinner--"+size,{role:"status","aria-label":label});}
+export function SegmentedControl({options=[],value,onChange,label="Options",disabled=false}={}){
+  const group=el("div","odk-segmented",{"role":"group","aria-label":label});
+  options.forEach(option=>{const selected=option.value===value;const b=el("button","odk-segmented__item",{type:"button",disabled:disabled||option.disabled,"aria-pressed":String(selected),text:option.label});b.addEventListener("click",()=>{group.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");onChange?.(option.value);});group.append(b);});return group;
+}
+export function ButtonGroup({items=[],label="Actions"}={}){const group=el("div","odk-button-group",{"role":"group","aria-label":label});items.forEach(item=>group.append(Button(item)));return group;}
+export function Carousel({items=[],label="Featured content",initialIndex=0,onChange}={}){
+  const root=el("section","odk-carousel",{"aria-roledescription":"carousel","aria-label":label}),viewport=el("div","odk-carousel__viewport"),controls=el("div","odk-carousel__controls"),prev=Button({label:"Previous",variant:"secondary",ariaLabel:"Previous slide"}),next=Button({label:"Next",variant:"secondary",ariaLabel:"Next slide"}),status=el("output","odk-carousel__status");
+  let index=Math.max(0,Math.min(items.length-1,initialIndex));
+  const render=()=>{viewport.replaceChildren();items.forEach((item,i)=>{const slide=el("div","odk-carousel__slide",{"role":"group","aria-roledescription":"slide","aria-label":(i+1)+" of "+items.length});slide.hidden=i!==index;append(slide,item.content??item.label??String(item));viewport.append(slide);});status.textContent=items.length?(index+1)+" / "+items.length:"0 / 0";prev.disabled=!items.length||index===0;next.disabled=!items.length||index===items.length-1;};
+  prev.addEventListener("click",()=>{if(index>0){index--;render();onChange?.(index);}});next.addEventListener("click",()=>{if(index<items.length-1){index++;render();onChange?.(index);}});
+  root.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")prev.click();if(e.key==="ArrowRight")next.click();});controls.append(prev,status,next);root.append(viewport,controls);render();return root;
+}
+export function Popover({label="More information",content="Additional information.",placement="bottom"}={}){
+  const root=el("div","odk-popover odk-popover--"+placement),trigger=Button({label,variant:"secondary"}),panel=el("div","odk-popover__panel",{hidden:true,role:"dialog"});panel.append(typeof content==="string"?el("p","",{text:content}):content);trigger.setAttribute("aria-expanded","false");
+  const close=()=>{panel.hidden=true;trigger.setAttribute("aria-expanded","false");};
+  trigger.addEventListener("click",()=>{panel.hidden=!panel.hidden;trigger.setAttribute("aria-expanded",String(!panel.hidden));});
+  root.append(trigger,panel);document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close();});return root;
+}
+export function Tooltip({label,content}={}){return el("span","odk-tooltip",{tabindex:"0",text:label||"More info",title:content||label||"More information"});}
+export function FloatingActionButton({label="Create",icon="+",onClick}={}){const b=Button({label:icon,variant:"primary",ariaLabel:label,onClick});b.classList.add("odk-fab");return b;}
+export function Divider({label}={}){const d=el("div","odk-divider",{role:"separator","aria-orientation":"horizontal"});if(label)d.append(el("span","odk-divider__label",{text:label}));return d;}
+export function Link({label="Learn more",href="#",external=false}={}){return el("a","odk-link",{href,target:external?"_blank":null,rel:external?"noopener noreferrer":null,text:label});}
