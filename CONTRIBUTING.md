@@ -51,6 +51,10 @@ See the [component authoring guide](documentation/component-authoring.md) for th
 - Clearly label illustrative or sample data.
 - Avoid claiming a feature is interactive, connected, or production-ready unless it is.
 
+## Automated checks
+
+Run `python scripts/validate_site.py` from the repository root to check local HTML links, fragment targets, and duplicate IDs. GitHub Actions runs this check on pushes and pull requests. This smoke test does not replace browser or accessibility testing.
+
 ## Pull request checklist
 
 Before submitting, check the items that apply:
