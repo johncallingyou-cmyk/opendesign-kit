@@ -6,6 +6,8 @@
   <meta name="description" content="Live, reusable button, card, form, and navigation examples from OpenDesign Kit.">
   <title>Components — OpenDesign Kit</title>
   <link rel="stylesheet" href="../src/styles.css">
+  <meta name="color-scheme" content="light dark">
+  <script defer src="../src/theme.js"></script>
   <meta name="theme-color" content="#f5f7fb">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="OpenDesign Kit">
@@ -16,10 +18,10 @@
 </head>
 <body>
   <header class="container site-nav">
-    <a class="brand" href="index.html" aria-label="OpenDesign Kit home">◈ OpenDesign Kit</a>
+    <a class="brand" href="../index.html" aria-label="OpenDesign Kit home">◈ OpenDesign Kit</a>
     <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="#buttons">Buttons</a>
+      <a href="../index.html">Home</a>
+      <a href="#playground">Playground</a><a href="#buttons">Buttons</a>
       <a href="#cards">Cards</a>
       <a href="#forms">Forms</a>
       <a href="#navigation">Navigation</a>
@@ -30,7 +32,7 @@
       <a href="#breadcrumbs">Breadcrumbs</a>
       <a href="#tables">Tables</a>
       <a href="#progress">Progress</a>
-      <a href="#empty-states">Empty states</a>
+      <a href="#empty-states">Empty states</a><a href="../documentation/index.html">Docs</a>
     </nav>
   </header>
   <main class="container">
@@ -39,6 +41,31 @@
       <h1>Reusable, ready-to-adapt components.</h1>
       <p class="lead">Explore working HTML and CSS patterns. Copy the markup, customize the design tokens, and adapt each example to your product.</p>
     </section>
+
+    <section class="playground-shell" id="playground" aria-labelledby="playground-title">
+      <div class="playground-heading">
+        <div><div class="eyebrow">TRY IT YOURSELF</div><h2 id="playground-title">Component playground</h2><p>Change the options and see the component update instantly. Copy the HTML when you're happy.</p></div>
+        <div class="playground-actions"><button class="button button-secondary" type="button" data-theme-toggle aria-pressed="false">Toggle theme</button><button class="button button-secondary" type="button" id="copy-playground">Copy HTML</button></div>
+      </div>
+      <div class="playground-grid">
+        <form class="playground-controls" id="playground-controls">
+          <label class="field"><span>Button label</span><input id="play-label" value="Get started" maxlength="32"></label>
+          <label class="field"><span>Style</span><select id="play-variant"><option value="primary">Primary</option><option value="secondary">Secondary</option><option value="quiet">Quiet</option><option value="danger">Danger</option></select></label>
+          <label class="field"><span>Size</span><select id="play-size"><option value="regular">Regular</option><option value="compact">Compact</option><option value="large">Large</option></select></label>
+          <label class="field"><span>Preview width</span><select id="play-width"><option value="wide">Desktop</option><option value="tablet">Tablet</option><option value="phone">Mobile</option></select></label>
+          <p class="field-hint">The preview width changes the stage only; it does not resize your browser.</p>
+        </form>
+        <div class="playground-stage-wrap">
+          <div class="playground-stage" id="playground-stage" data-width="wide"><span class="stage-label">LIVE PREVIEW</span><button class="button button-primary" id="play-button" type="button">Get started</button></div>
+          <pre class="component-code playground-code"><code id="play-code">&lt;button class="button button-primary" type="button"&gt;Get started&lt;/button&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <div class="component-toolbar" role="search">
+      <label for="component-search">Find a component</label><input id="component-search" type="search" placeholder="Search buttons, forms, tables…">
+      <span id="component-count" aria-live="polite">13 patterns</span>
+    </div>
 
     <section class="demo-section" id="buttons" aria-labelledby="buttons-title">
       <h2 id="buttons-title">Buttons</h2>
@@ -256,6 +283,7 @@
 &lt;/nav&gt;</code></pre>
     </section>
   </main>
+  <script defer src="../src/playground.js"></script>
   <script>
     const form = document.querySelector("#demo-form");
     const message = document.querySelector("#form-message");
@@ -271,5 +299,6 @@
       message.removeAttribute("data-state");
     });
   </script>
+  <a class="back-to-top" href="#" aria-label="Back to top">↑</a>
 </body>
 </html>
