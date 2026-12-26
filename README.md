@@ -11,7 +11,11 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 - **Design tokens:** [Customize the visual foundations](documentation/design-tokens.html)
 - **Getting started:** [Set up and use the library](documentation/getting-started.md)
 - **Component playground:** [Try interactive examples](examples/components.html)
-- **Designer resources:** [Download Figma-ready SVGs, layouts and design tokens](designers/index.html)\n- **Native Figma design system:** [Open editable Figma Variables, type styles and component sets](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf)\n- **Developer components:** [Reusable vanilla JS component API](documentation/DEVELOPER-COMPONENTS.md)\n- **Component styles:** [Token-aligned CSS](src/components.css)\n- **Shared developer tokens:** [CSS design tokens](src/design-tokens.css)
+- **Designer resources:** [Download Figma-ready SVGs, layouts and design tokens](designers/index.html)
+- **Native Figma design system:** [Open editable Figma Variables, type styles and component sets](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf)
+- **Developer components:** [Reusable vanilla JS component API](documentation/DEVELOPER-COMPONENTS.md)
+- **Component styles:** [Token-aligned CSS](src/components.css)
+- **Shared developer tokens:** [CSS design tokens](src/design-tokens.css)
 - **Component authoring:** [Add a reusable pattern](documentation/component-authoring.md)
 - **Contributing:** [How to contribute](CONTRIBUTING.md)
 
