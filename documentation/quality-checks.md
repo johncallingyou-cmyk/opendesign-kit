@@ -10,7 +10,7 @@ From the repository root:
 python scripts/validate_site.py
 ```
 
-The script checks HTML files for duplicate IDs, missing local files referenced by `href` or `src`, and missing same-site fragment targets. It uses Python's standard library and does not require package installation.
+The script checks HTML files for duplicate IDs, missing local files referenced by `href` or `src`, and missing same-site fragment targets. It understands the repository's `/opendesign-kit/` GitHub Pages base path as well as ordinary relative and root-relative local paths. It uses Python's standard library and does not require package installation.
 
 ## Continuous integration
 
