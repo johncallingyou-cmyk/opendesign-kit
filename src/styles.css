@@ -674,3 +674,14 @@ body{min-width:320px}
 @media(max-width:850px){.docs-layout{grid-template-columns:1fr;gap:32px;padding-top:28px}.docs-sidebar{position:static}.docs-sidebar nav{grid-template-columns:repeat(2,minmax(0,1fr))}.docs-sidebar label{margin-top:6px}.playground-grid{grid-template-columns:1fr}.playground-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.playground-controls .field{margin:0}.product-next-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.docs-topbar{align-items:flex-start;flex-wrap:wrap;padding:14px 20px}.docs-topbar nav{width:100%;justify-content:space-between;gap:10px;font-size:13px}.docs-layout,.tokens-content{padding-inline:20px}.docs-sidebar nav{grid-template-columns:1fr 1fr}.playground-shell{padding:18px;margin-bottom:34px}.playground-heading{display:grid}.playground-actions{width:100%}.playground-actions .button{flex:1}.playground-controls{grid-template-columns:1fr}.component-toolbar{align-items:stretch;flex-direction:column;gap:8px}.component-toolbar input{max-width:none}.component-toolbar span{margin:0}.product-next{padding-block:60px}.product-next-grid{grid-template-columns:1fr}.product-next-card{padding:20px}.token-grid{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.kit-library-card,.product-next-card,.playground-stage{transition:none}}
+
+/* Theme support for the standalone starter templates */
+:root[data-theme="dark"] .template-landing{background:var(--color-canvas);color:var(--color-ink)}
+:root[data-theme="dark"] .landing-proof,:root[data-theme="dark"] .landing-quote{background:#141b29;color:var(--color-ink)}
+:root[data-theme="dark"] .landing-footer,:root[data-theme="dark"] .dashboard-main{color:var(--color-ink)}
+:root[data-theme="dark"] .dashboard-panel,:root[data-theme="dark"] .metric-card{background:var(--color-surface);border-color:var(--color-border);color:var(--color-ink)}
+:root[data-theme="dark"] .dashboard-sidebar{background:#0b1020}
+:root[data-theme="dark"] .dashboard-header p,:root[data-theme="dark"] .metric-card span,:root[data-theme="dark"] .metric-card small{color:var(--color-muted)}
+.dashboard-theme-control{position:absolute;z-index:3;top:16px;right:20px;display:flex;align-items:center;gap:12px}
+.dashboard-theme-control>a{color:var(--color-muted);font-size:12px;text-decoration:none}
+@media(max-width:720px){.dashboard-theme-control{position:static;justify-content:flex-end;padding:12px 16px}.dashboard-shell{display:flex;flex-direction:column}.dashboard-sidebar{width:100%}}
