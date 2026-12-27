@@ -1,0 +1,32 @@
+import { chromium } from "playwright";
+import { mkdir } from "node:fs/promises";
+const base=process.env.SITE_URL||"http://127.0.0.1:4173";
+const routes=["/","/examples/components.html","/examples/extended-components.html","/examples/component-families.html","/documentation/index.html","/documentation/design-tokens.html","/designers/index.html","/motion/index.html","/templates/dashboard/index.html","/templates/landing-page/index.html"];
+const viewports=[{name:"desktop",width:1440,height:1000},{name:"mobile",width:390,height:844}];
+const failures=[];
+await mkdir("test-results",{recursive:true});
+const browser=await chromium.launch({headless:true});
+try{
+ for(const viewport of viewports){
+  const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height}});
+  for(const route of routes){
+   const page=await context.newPage(),pageErrors=[];
+   page.on("pageerror",error=>pageErrors.push(error.message));
+   const response=await page.goto(base+route,{waitUntil:"networkidle"});
+   if(!response||!response.ok())failures.push(`${viewport.name} ${route}: HTTP ${response?.status()??"no response"}`);
+   await page.locator("body").waitFor();
+   const layout=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,title:document.title,bodyText:document.body.innerText.trim().length}));
+   if(!layout.title)failures.push(`${viewport.name} ${route}: missing document title`);
+   if(!layout.bodyText)failures.push(`${viewport.name} ${route}: empty page body`);
+   if(layout.scrollWidth>layout.width+2)failures.push(`${viewport.name} ${route}: horizontal overflow (${layout.scrollWidth}px > ${layout.width}px)`);
+   if(pageErrors.length)failures.push(`${viewport.name} ${route}: page errors: ${pageErrors.join("; ")}`);
+   const toggle=page.locator("[data-theme-toggle]").first();
+   if(await toggle.count()){await toggle.click();if(await page.locator("html").getAttribute("data-theme")!=="dark")failures.push(`${viewport.name} ${route}: theme toggle did not enable dark theme`);}
+   if(failures.some(item=>item.startsWith(`${viewport.name} ${route}:`))){const safe=route.replaceAll("/","_").replaceAll(".","-")||"home";await page.screenshot({path:`test-results/${viewport.name}${safe}.png`,fullPage:true}).catch(()=>{});}
+   await page.close();
+  }
+  await context.close();
+ }
+}finally{await browser.close();}
+if(failures.length){console.error("Browser smoke tests failed:");for(const failure of failures)console.error(" - "+failure);process.exit(1);}
+console.log(`Browser smoke tests passed: ${routes.length} routes × ${viewports.length} viewports.`);
