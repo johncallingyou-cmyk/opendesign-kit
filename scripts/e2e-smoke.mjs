@@ -11,16 +11,19 @@ try{
  for(const viewport of viewports){
   const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height}});
   for(const route of routes){
-   const page=await context.newPage(),pageErrors=[];
+   const page=await context.newPage(),pageErrors=[],assetErrors=[];
    page.on("pageerror",error=>pageErrors.push(error.message));
+   page.on("requestfailed",request=>{if(request.url().startsWith(base))assetErrors.push(request.url()+" — "+(request.failure()?.errorText||"request failed"));});
+   page.on("response",response=>{if(response.url().startsWith(base)&&response.status()>=400)assetErrors.push(response.url()+" — HTTP "+response.status());});
    const response=await page.goto(base+route,{waitUntil:"networkidle"});
    if(!response||!response.ok())failures.push(`${viewport.name} ${route}: HTTP ${response?.status()??"no response"}`);
    await page.locator("body").waitFor();
-   const layout=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:document.documentElement.scrollWidth,title:document.title,bodyText:document.body.innerText.trim().length}));
+   const layout=await page.evaluate(()=>({width:document.documentElement.clientWidth,scrollWidth:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),title:document.title,bodyText:document.body.innerText.trim().length}));
    if(!layout.title)failures.push(`${viewport.name} ${route}: missing document title`);
    if(!layout.bodyText)failures.push(`${viewport.name} ${route}: empty page body`);
    if(layout.scrollWidth>layout.width+2)failures.push(`${viewport.name} ${route}: horizontal overflow (${layout.scrollWidth}px > ${layout.width}px)`);
    if(pageErrors.length)failures.push(`${viewport.name} ${route}: page errors: ${pageErrors.join("; ")}`);
+   if(assetErrors.length)failures.push(`${viewport.name} ${route}: failed same-origin assets: ${assetErrors.join("; ")}`);
    const toggle=page.locator("[data-theme-toggle]").first();
    if(await toggle.count()){const before=await page.locator("html").getAttribute("data-theme");await toggle.click();const after=await page.locator("html").getAttribute("data-theme");const pressed=await toggle.getAttribute("aria-pressed");if(after===before||pressed!==String(after==="dark"))failures.push(`${viewport.name} ${route}: theme toggle did not switch theme state consistently`);}
    if(route==="/examples/advanced-components.html"){
