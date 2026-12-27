@@ -106,3 +106,8 @@ The native Figma library is available at [OpenDesign Kit — Design System](http
 | CI contract checks | Implemented | `scripts/validate_components.py` plus JavaScript syntax and local-link checks |
 
 The plugin generator is an editable Figma Design plugin, not a remote API shortcut. Run it in a duplicate or new Design file first: it replaces only its own `ODK ·` pages and creates a 42-family component library with two state variants per family. The existing linked library is not silently modified by a GitHub commit.
+
+
+## Advanced code-side additions
+
+The developer API now includes native-control patterns for date selection and multi-selection, plus Combobox, CommandPalette, TreeView, NotificationCenter and Sparkline. These additions are documented as code-side coverage until matching native component sets are generated and reviewed in the linked Figma library. This distinction is intentional: parity is not claimed solely because an item exists in JavaScript.
