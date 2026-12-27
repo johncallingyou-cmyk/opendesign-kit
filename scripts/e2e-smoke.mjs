@@ -21,7 +21,7 @@ try{
    if(layout.scrollWidth>layout.width+2)failures.push(`${viewport.name} ${route}: horizontal overflow (${layout.scrollWidth}px > ${layout.width}px)`);
    if(pageErrors.length)failures.push(`${viewport.name} ${route}: page errors: ${pageErrors.join("; ")}`);
    const toggle=page.locator("[data-theme-toggle]").first();
-   if(await toggle.count()){await toggle.click();if(await page.locator("html").getAttribute("data-theme")!=="dark")failures.push(`${viewport.name} ${route}: theme toggle did not enable dark theme`);}
+   if(await toggle.count()){const before=await page.locator("html").getAttribute("data-theme");await toggle.click();const after=await page.locator("html").getAttribute("data-theme");const pressed=await toggle.getAttribute("aria-pressed");if(after===before||pressed!==String(after==="dark"))failures.push(`${viewport.name} ${route}: theme toggle did not switch theme state consistently`);}
    if(failures.some(item=>item.startsWith(`${viewport.name} ${route}:`))){const safe=route.replaceAll("/","_").replaceAll(".","-")||"home";await page.screenshot({path:`test-results/${viewport.name}${safe}.png`,fullPage:true}).catch(()=>{});}
    await page.close();
   }
