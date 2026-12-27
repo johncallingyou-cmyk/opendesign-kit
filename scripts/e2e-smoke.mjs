@@ -1,7 +1,7 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
 const base=process.env.SITE_URL||"http://127.0.0.1:4173";
-const routes=["/","/examples/components.html","/examples/extended-components.html","/examples/component-families.html","/documentation/index.html","/documentation/design-tokens.html","/designers/index.html","/motion/index.html","/templates/dashboard/index.html","/templates/landing-page/index.html"];
+const routes=["/","/examples/components.html","/examples/extended-components.html","/examples/component-families.html","/examples/advanced-components.html","/documentation/index.html","/documentation/design-tokens.html","/designers/index.html","/motion/index.html","/templates/dashboard/index.html","/templates/landing-page/index.html"];
 const viewports=[{name:"desktop",width:1440,height:1000},{name:"mobile",width:390,height:844}];
 const failures=[];
 await mkdir("test-results",{recursive:true});
