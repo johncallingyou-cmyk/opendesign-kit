@@ -11,6 +11,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -24,7 +25,32 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Check Figma plugin JavaScript syntax
-        run: node --check figma/native-component-builder/code.js && node --input-type=module --check < src/components.js
+      - name: Check JavaScript syntax
+        run: |
+          node --check figma/native-component-builder/code.js
+          node --input-type=module --check < src/components.js
+          node --check scripts/e2e-smoke.mjs
       - name: Check component API parity
         run: python scripts/validate_components.py
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save playwright @axe-core/playwright
+          npx playwright install --with-deps chromium
+      - name: Start local site
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 > /tmp/opendesign-http.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/opendesign-http.log
+          exit 1
+      - name: Run desktop and mobile browser smoke tests
+        run: node scripts/e2e-smoke.mjs
+      - name: Upload browser screenshots on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-smoke-failure-screenshots
+          path: test-results/
+          if-no-files-found: ignore

@@ -75,3 +75,80 @@ export function Tooltip({label,content}={}){return el("span","odk-tooltip",{tabi
 export function FloatingActionButton({label="Create",icon="+",onClick}={}){const b=Button({label:icon,variant:"primary",ariaLabel:label,onClick});b.classList.add("odk-fab");return b;}
 export function Divider({label}={}){const d=el("div","odk-divider",{role:"separator","aria-orientation":"horizontal"});if(label)d.append(el("span","odk-divider__label",{text:label}));return d;}
 export function Link({label="Learn more",href="#",external=false}={}){return el("a","odk-link",{href,target:external?"_blank":null,rel:external?"noopener noreferrer":null,text:label});}
+
+/* Advanced native-control patterns. These stay framework-free and progressively enhanced. */
+export function DatePicker({label="Choose a date",value="",min,max,disabled=false,required=false,onChange}={}){
+  const wrap=el("div","odk-field"),fieldId=id("odk-date"),input=el("input","odk-input",{id:fieldId,type:"date",value,min,max,disabled,required});
+  wrap.append(el("label","odk-field__label",{htmlFor:fieldId,text:label}),input);
+  if(onChange)input.addEventListener("change",()=>onChange(input.value));
+  return wrap;
+}
+export function MultiSelect({label="Choose options",options=[],values=[],disabled=false,onChange}={}){
+  const wrap=el("div","odk-field"),fieldId=id("odk-multi"),select=el("select","odk-input",{id:fieldId,multiple:true,disabled,"aria-label":label});
+  const selected=new Set(values);
+  options.forEach(option=>{const item=el("option","",{value:option.value,text:option.label});item.selected=selected.has(option.value);select.append(item);});
+  select.size=Math.min(5,Math.max(3,options.length));
+  select.addEventListener("change",()=>onChange?.([...select.selectedOptions].map(option=>option.value)));
+  wrap.append(el("label","odk-field__label",{htmlFor:fieldId,text:label}),select);
+  return wrap;
+}
+export function Combobox({label="Search options",options=[],value="",placeholder="Start typing…",disabled=false,allowCustom=false,onChange}={}){
+  const wrap=el("div","odk-combobox"),fieldId=id("odk-combobox"),listId=id("odk-listbox");
+  const input=el("input","odk-input",{id:fieldId,type:"text",role:"combobox",value,placeholder,disabled,autocomplete:"off","aria-autocomplete":"list","aria-expanded":"false","aria-controls":listId});
+  const list=el("div","odk-combobox__list",{id:listId,role:"listbox",hidden:true}),status=el("span","odk-sr-only",{"aria-live":"polite"});
+  let matches=[],active=-1;
+  const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false");active=-1;};
+  const choose=item=>{input.value=item.label;close();onChange?.(item.value);};
+  const render=()=>{
+    const query=input.value.trim().toLowerCase();
+    matches=options.filter(item=>!query||item.label.toLowerCase().includes(query)).slice(0,8);
+    list.replaceChildren();active=-1;
+    matches.forEach((item,index)=>{const option=el("button","odk-combobox__option",{type:"button",role:"option","aria-selected":"false",text:item.label});option.addEventListener("mousedown",event=>event.preventDefault());option.addEventListener("click",()=>choose(item));list.append(option);});
+    list.hidden=!matches.length;input.setAttribute("aria-expanded",String(!list.hidden));status.textContent=matches.length+" suggestions";
+  };
+  input.addEventListener("input",render);
+  input.addEventListener("keydown",event=>{
+    if(event.key==="ArrowDown"&&matches.length){event.preventDefault();active=Math.min(matches.length-1,active+1);}
+    else if(event.key==="ArrowUp"&&matches.length){event.preventDefault();active=Math.max(0,active-1);}
+    else if(event.key==="Enter"&&active>=0&&matches[active]){event.preventDefault();choose(matches[active]);return;}
+    else if(event.key==="Escape"){close();return;}
+    else return;
+    [...list.children].forEach((node,index)=>{node.setAttribute("aria-selected",String(index===active));});
+  });
+  input.addEventListener("blur",()=>{window.setTimeout(()=>{if(!wrap.contains(document.activeElement))close();},100);});
+  if(allowCustom)input.addEventListener("change",()=>{if(!options.some(item=>item.label===input.value))onChange?.(input.value);});
+  wrap.append(el("label","odk-field__label",{htmlFor:fieldId,text:label}),input,list,status);
+  return wrap;
+}
+export function CommandPalette({label="Open command menu",items=[],placeholder="Search commands…",onSelect}={}){
+  const root=el("div","odk-command"),trigger=Button({label,variant:"secondary"}),dialog=el("dialog","odk-command__dialog",{"aria-label":"Command menu"}),searchId=id("odk-command-search"),search=el("input","odk-input",{id:searchId,type:"search",placeholder,"aria-label":"Search commands"}),list=el("div","odk-command__list",{role:"listbox"}),empty=el("p","odk-command__empty",{text:"No matching commands",hidden:true});
+  const render=()=>{const query=search.value.trim().toLowerCase();const matches=items.filter(item=>(item.label+" "+(item.description||"")).toLowerCase().includes(query));list.replaceChildren();matches.forEach(item=>{const button=el("button","odk-command__item",{type:"button",role:"option"});const copy=el("span","");copy.append(el("strong","",{text:item.label}));if(item.description)copy.append(el("small","",{text:item.description}));button.append(copy);if(item.shortcut)button.append(el("kbd","",{text:item.shortcut}));button.addEventListener("click",()=>{dialog.close();onSelect?.(item);item.onSelect?.();});list.append(button);});empty.hidden=matches.length>0;};
+  trigger.addEventListener("click",()=>{dialog.showModal();search.value="";render();search.focus();});
+  search.addEventListener("input",render);
+  dialog.addEventListener("click",event=>{if(event.target===dialog)dialog.close();});
+  dialog.addEventListener("close",()=>trigger.focus());
+  dialog.append(search,list,empty);root.append(trigger,dialog);return root;
+}
+export function TreeView({items=[],label="Navigation tree",onSelect}={}){
+  const root=el("nav","odk-tree",{"aria-label":label}),list=el("ul","");
+  const build=(nodes,parent)=>nodes.forEach(node=>{
+    const li=el("li","odk-tree__item");
+    if(node.children?.length){const details=el("details","odk-tree__branch");if(node.expanded)details.open=true;details.append(el("summary","",{text:node.label}));const nested=el("ul","");build(node.children,nested);details.append(nested);li.append(details);}
+    else{const button=el("button","odk-tree__leaf",{type:"button",text:node.label});button.addEventListener("click",()=>onSelect?.(node));li.append(button);}
+    parent.append(li);
+  });
+  build(items,list);root.append(list);return root;
+}
+export function NotificationCenter({items=[],label="Notifications",emptyMessage="You're all caught up",onSelect}={}){
+  const root=el("details","odk-notifications"),summary=el("summary","odk-notifications__trigger"),count=items.filter(item=>!item.read).length;
+  summary.append(el("span","",{text:label}),el("span","odk-notifications__count",{text:String(count),"aria-label":count+" unread"}));
+  const panel=el("div","odk-notifications__panel"),heading=el("strong","",{text:"Recent activity"}),list=el("ul","");
+  if(!items.length)list.append(el("li","odk-notifications__empty",{text:emptyMessage}));
+  items.forEach(item=>{const li=el("li",item.read?"odk-notifications__item":"odk-notifications__item is-unread");const button=el("button","",{type:"button"});button.append(el("strong","",{text:item.title}),el("span","",{text:item.message||""}));if(item.time)button.append(el("small","",{text:item.time}));button.addEventListener("click",()=>onSelect?.(item));li.append(button);list.append(li);});
+  panel.append(heading,list);root.append(summary,panel);return root;
+}
+export function Sparkline({values=[],label="Trend",width=160,height=44}={}){
+  const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("viewBox",`0 0 ${width} ${height}`);svg.setAttribute("role","img");svg.setAttribute("aria-label",label);svg.classList.add("odk-sparkline");
+  if(values.length>1){const min=Math.min(...values),max=Math.max(...values),range=max-min||1;const points=values.map((value,index)=>`${(index/(values.length-1))*width},${height-4-((value-min)/range)*(height-8)}`).join(" ");const line=document.createElementNS("http://www.w3.org/2000/svg","polyline");line.setAttribute("points",points);line.setAttribute("fill","none");line.setAttribute("stroke","currentColor");line.setAttribute("stroke-width","2.5");line.setAttribute("stroke-linecap","round");line.setAttribute("stroke-linejoin","round");svg.append(line);}
+  return svg;
+}

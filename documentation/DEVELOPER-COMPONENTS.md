@@ -63,3 +63,12 @@ A dependency-free browser component layer that mirrors the native Figma library.
 ## Responsive contract
 
 Use full-width fields and stacked actions on narrow screens, keep touch controls at least 44px where practical, place bottom sheets on mobile, and allow data tables to scroll horizontally rather than crushing columns. The Figma component library documents the same responsive intent.
+
+
+## Advanced component families
+
+The API also exports `DatePicker`, `MultiSelect`, `Combobox`, `CommandPalette`, `TreeView`, `NotificationCenter`, and `Sparkline`. These are code-side additions; the current linked Figma file does not yet contain matching native sets for every advanced pattern. Use native date and multi-select controls where possible, and provide meaningful labels and callbacks.
+
+```js
+import { Combobox, CommandPalette, DatePicker, MultiSelect, NotificationCenter, Sparkline, TreeView } from "../src/components.js";
+```

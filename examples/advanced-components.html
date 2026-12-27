@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Advanced OpenDesign Kit components: accessible native controls, command menus, tree views, notifications and data display."><meta name="color-scheme" content="light dark"><title>Advanced components — OpenDesign Kit</title><link rel="stylesheet" href="../src/design-tokens.css"><link rel="stylesheet" href="../src/components.css"><link rel="stylesheet" href="../src/styles.css"><script defer src="../src/theme.js"></script></head>
+<body><header class="container site-nav"><a class="brand" href="../index.html">OpenDesign Kit</a><nav class="nav-links" aria-label="Main navigation"><a href="extended-components.html">Component catalogue</a><a href="../documentation/index.html">Docs</a><a href="../index.html">Home</a></nav><button class="button button-secondary" type="button" data-theme-toggle aria-pressed="false">Use dark theme</button></header>
+<main class="container"><section class="hero"><div class="eyebrow">COMPONENT LIBRARY / ADVANCED</div><h1>Patterns for richer interfaces.</h1><p class="lead">Advanced patterns built with native browser controls and small, dependency-free behaviours.</p></section>
+<div class="catalog-grid">
+<section class="catalog-section"><h2>Combobox</h2><p>Filter suggestions with keyboard navigation.</p><div id="combobox-demo"></div></section>
+<section class="catalog-section"><h2>Date picker</h2><p>Use the browser's native date input.</p><div id="date-demo"></div></section>
+<section class="catalog-section"><h2>Multi-select</h2><p>Select more than one option with a native control.</p><div id="multi-demo"></div></section>
+<section class="catalog-section"><h2>Command palette</h2><p>Open a searchable command menu.</p><div id="command-demo"></div></section>
+<section class="catalog-section"><h2>Tree view</h2><p>Explore a nested hierarchy with native disclosure controls.</p><div id="tree-demo"></div></section>
+<section class="catalog-section"><h2>Notification centre</h2><p>Show unread activity and actionable updates.</p><div id="notifications-demo"></div></section>
+<section class="catalog-section wide"><h2>Sparkline</h2><p>A compact SVG trend with an accessible text label.</p><div id="sparkline-demo"></div></section>
+</div></main>
+<script type="module">
+import {Combobox,DatePicker,MultiSelect,CommandPalette,TreeView,NotificationCenter,Sparkline} from "../src/components.js";
+const mount=(id,node)=>document.getElementById(id).append(node);
+mount("combobox-demo",Combobox({label:"Choose a framework",options:[{label:"Vanilla JavaScript",value:"vanilla"},{label:"React",value:"react"},{label:"Vue",value:"vue"},{label:"Svelte",value:"svelte"},{label:"Angular",value:"angular"}],onChange:value=>console.info("Framework:",value)}));
+mount("date-demo",DatePicker({label:"Release date",onChange:value=>console.info("Date:",value)}));
+mount("multi-demo",MultiSelect({label:"Select platforms",options:[{label:"Web",value:"web"},{label:"iOS",value:"ios"},{label:"Android",value:"android"},{label:"Desktop",value:"desktop"}],onChange:values=>console.info("Platforms:",values)}));
+mount("command-demo",CommandPalette({items:[{label:"Open components",description:"Browse the component library",shortcut:"G C"},{label:"Open documentation",description:"Read developer guides",shortcut:"G D"},{label:"Switch theme",description:"Change the appearance"}],onSelect:item=>console.info("Command:",item.label)}));
+mount("tree-demo",TreeView({items:[{label:"Foundations",expanded:true,children:[{label:"Colour"},{label:"Typography"},{label:"Spacing"}]},{label:"Components",children:[{label:"Actions"},{label:"Forms"},{label:"Feedback"}]},{label:"Patterns"}],onSelect:item=>console.info("Tree:",item.label)}));
+mount("notifications-demo",NotificationCenter({items:[{title:"Design review ready",message:"The updated component set is ready to review.",time:"2 min ago"},{title:"Build completed",message:"Your latest preview has been published.",time:"1 hour ago",read:true}],onSelect:item=>console.info("Notification:",item.title)}));
+mount("sparkline-demo",Sparkline({values:[4,7,5,9,6,11,10,14,12,16],label:"Weekly activity trend"}));
+</script></body></html>

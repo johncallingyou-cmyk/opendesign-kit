@@ -15,12 +15,12 @@ duplicates = sorted({name for name in exports if exports.count(name) > 1})
 errors = []
 if duplicates:
     errors.append("duplicate component exports: " + ", ".join(duplicates))
-if len(exports) < 40:
-    errors.append(f"expected at least 40 developer components, found {len(exports)}")
+if len(exports) < 49:
+    errors.append(f"expected at least 49 developer components, found {len(exports)}")
 
 builder_families = re.findall(r'^\s*\["([^"]+)",\s*"[^"]+",\s*"[^"]+",', BUILDER, re.M)
-if len(builder_families) < 40:
-    errors.append(f"expected at least 40 native Figma builder families, found {len(builder_families)}")
+if len(builder_families) < 49:
+    errors.append(f"expected at least 49 native Figma builder families, found {len(builder_families)}")
 if len(set(builder_families)) != len(builder_families):
     errors.append("duplicate native Figma builder family names")
 
