@@ -23,7 +23,7 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 ## What's included
 
 - CSS custom properties for color, typography, spacing, borders, and elevation
-- 42 reusable framework-free JavaScript component exports and interactive examples
+- 49 reusable framework-free JavaScript component exports and interactive examples
 - Figma-native component-set generator with Default/Disabled variants and shared token foundations
 - Figma-ready editable SVG components, landing/dashboard/mobile layouts, and shared design tokens
 - Responsive layout foundations and reusable component classes
@@ -54,7 +54,7 @@ For a local web server, run `python -m http.server 8000` from the repository roo
 
 ## Project status
 
-OpenDesign Kit is a framework-free design system starter. The repository includes reusable CSS foundations, 42 JavaScript component exports, interactive examples, responsive templates, and a Figma component generator. Automated browser checks cover key routes and responsive layout; they do not replace product-specific accessibility review or assistive-technology testing.
+OpenDesign Kit is a framework-free design system starter. The repository includes reusable CSS foundations, 49 JavaScript component exports, interactive examples, responsive templates, and a Figma component generator. Automated browser checks cover key routes and responsive layout; they do not replace product-specific accessibility review or assistive-technology testing.
 
 ## Quality checks
 

@@ -105,7 +105,14 @@ const families=[
   ["Tooltip","Short contextual hint","More information",P.ink,P.white],
   ["Popover","Anchored contextual content","More details  ▾",P.white,P.ink],
   ["Carousel Controls","Manual slide navigation","‹       1 / 4       ›",P.white,P.primary],
-  ["Divider","Content separation","Section label",P.white,P.muted]
+  ["Divider","Content separation","Section label",P.white,P.muted],
+  ["Combobox","Searchable selection field","Search and select an option",P.white,P.ink],
+  ["Multi Select","Multiple value selection","Web  ×  iOS  ×  Android",P.white,P.ink],
+  ["Command Palette","Searchable command menu","Search commands…",P.white,P.ink],
+  ["Tree View","Hierarchical navigation","▾  Components  /  Forms",P.white,P.ink],
+  ["Notification Center","Unread activity and updates","Notifications  •  3",P.white,P.ink],
+  ["Sparkline","Compact trend visualization","↗  12.8% trend",P.primarySoft,P.primary],
+  ["Kanban Column","Workflow status grouping","In progress  ·  08 cards",P.canvas,P.ink]
 ];
 async function createFamily(page,def,index,tokenByHex){
   const [name,description,copy,bg,fg]=def;

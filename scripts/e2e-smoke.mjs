@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 const base=process.env.SITE_URL||"http://127.0.0.1:4173";
 const routes=["/","/examples/components.html","/examples/extended-components.html","/examples/component-families.html","/examples/advanced-components.html","/documentation/index.html","/documentation/design-tokens.html","/designers/index.html","/motion/index.html","/templates/index.html","/templates/dashboard/index.html","/templates/landing-page/index.html","/templates/ecommerce/index.html","/templates/portfolio/index.html","/templates/crm/index.html"];
@@ -22,7 +23,17 @@ try{
    if(pageErrors.length)failures.push(`${viewport.name} ${route}: page errors: ${pageErrors.join("; ")}`);
    const toggle=page.locator("[data-theme-toggle]").first();
    if(await toggle.count()){const before=await page.locator("html").getAttribute("data-theme");await toggle.click();const after=await page.locator("html").getAttribute("data-theme");const pressed=await toggle.getAttribute("aria-pressed");if(after===before||pressed!==String(after==="dark"))failures.push(`${viewport.name} ${route}: theme toggle did not switch theme state consistently`);}
-   if(failures.some(item=>item.startsWith(`${viewport.name} ${route}:`))){const safe=route.replaceAll("/","_").replaceAll(".","-")||"home";await page.screenshot({path:`test-results/${viewport.name}${safe}.png`,fullPage:true}).catch(()=>{});}
+   if(route==="/examples/advanced-components.html"){
+      const combo=page.locator("#combobox-demo input");await combo.fill("react");await page.locator("#combobox-demo .odk-combobox__option").filter({hasText:"React"}).click();if(await combo.inputValue()!=="React")failures.push(`${viewport.name} advanced components: combobox selection failed`);
+      await page.locator("#date-demo input").fill("2027-01-15");
+      await page.locator("#multi-demo select").selectOption(["web","ios"]);if(await page.locator("#multi-demo select option:checked").count()!==2)failures.push(`${viewport.name} advanced components: multi-select did not retain two values`);
+      await page.locator("#command-demo button").click();const dialog=page.locator("#command-demo dialog");await dialog.waitFor({state:"visible"});await dialog.locator("button").filter({hasText:"Open components"}).click();if(await dialog.isVisible())failures.push(`${viewport.name} advanced components: command palette did not close after selection`);
+      await page.locator("#tree-demo button").filter({hasText:"Colour"}).click();
+      if(!(await page.locator("#sparkline-demo svg[role=img]").count()))failures.push(`${viewport.name} advanced components: sparkline missing accessible name`);
+      const axeResults=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
+      for(const violation of axeResults.violations)failures.push(`${viewport.name} advanced components: accessibility ${violation.id} (${violation.nodes.length} nodes)`);
+    }
+    if(failures.some(item=>item.startsWith(`${viewport.name} ${route}:`))){const safe=route.replaceAll("/","_").replaceAll(".","-")||"home";await page.screenshot({path:`test-results/${viewport.name}${safe}.png`,fullPage:true}).catch(()=>{});}
    await page.close();
   }
   await context.close();

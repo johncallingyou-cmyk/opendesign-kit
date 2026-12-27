@@ -90,7 +90,7 @@ The native Figma library is available at [OpenDesign Kit — Design System](http
 - The Figma file is on a Starter plan, which limits this file to three pages and one mode per variable collection. The Foundations, Components and Patterns pages fit within that limit.
 - The matching framework-free developer API is in [src/components.js](../src/components.js) and [src/components.css](../src/components.css), with usage guidance in [DEVELOPER-COMPONENTS.md](DEVELOPER-COMPONENTS.md).
 - The Figma library uses native Variables and component sets; component sets are named to match developer exports.
-- The current linked Figma file contains the component and pattern sets listed above. Additional component families are not yet native sets in that file. The expanded local Figma plugin generator now defines 42 editable native component families (each with Default and Disabled variants and an exposed Label property); it must be run in a duplicate/new Figma file to materialize those sets.\n- Code Connect mappings are still not attached. The Figma MCP Starter-plan call limit blocked the required live-file reads and writes in this session; the repository-side generator and parity checks are complete, but the Figma file and Code Connect are not being represented as finished.
+- The current linked Figma file contains the component and pattern sets listed above. Additional component families are not yet native sets in that file. The expanded local Figma plugin generator now defines 49 editable native component families (each with Default and Disabled variants and an exposed Label property); it must be run in a duplicate/new Figma file to materialize those sets.\n- Code Connect mappings are still not attached. The Figma MCP Starter-plan call limit blocked the required live-file reads and writes in this session; the repository-side generator and parity checks are complete, but the Figma file and Code Connect are not being represented as finished.
 
 
 ## Current completion status
@@ -111,3 +111,6 @@ The plugin generator is an editable Figma Design plugin, not a remote API shortc
 ## Advanced code-side additions
 
 The developer API now includes native-control patterns for date selection and multi-selection, plus Combobox, CommandPalette, TreeView, NotificationCenter and Sparkline. These additions are documented as code-side coverage until matching native component sets are generated and reviewed in the linked Figma library. This distinction is intentional: parity is not claimed solely because an item exists in JavaScript.
+
+
+The latest developer API includes seven additional advanced patterns: DatePicker, MultiSelect, Combobox, CommandPalette, TreeView, NotificationCenter and Sparkline. The Figma generator inventory also includes these families plus a Kanban Column foundation. The generated sets are prepared in repository code; they are not asserted to exist in the linked Figma file until the plugin is run and verified there.
