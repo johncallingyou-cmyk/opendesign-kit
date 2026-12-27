@@ -15,7 +15,7 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 - **Component playground:** [Try interactive examples](examples/components.html)
 - **Designer resources:** [Download Figma-ready SVGs, layouts and design tokens](designers/index.html)
 - **Native Figma design system:** [Open the editable Figma library](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf) (existing three-page library)
-- **Figma component builder:** [Generate 42 native component families](figma/native-component-builder/README.md) in a duplicate or new Figma Design file
+- **Figma component builder:** [Generate 49 native component families](figma/native-component-builder/README.md) in a duplicate or new Figma Design file
 - **Developer components:** [Reusable vanilla JS component API](documentation/DEVELOPER-COMPONENTS.md)
 - **Component styles:** [Token-aligned CSS](src/components.css)
 - **Shared developer tokens:** [CSS design tokens](src/design-tokens.css)
@@ -48,11 +48,14 @@ For a local web server, run `python -m http.server 8000` from the repository roo
 
 ## Project structure
 
-- `src/styles.css` — design tokens and shared styles
-- `components/` — component usage notes
-- `documentation/` — setup and authoring guides
-- `examples/` — homepage and component showcase
-- `templates/` — responsive page starters
+- `src/styles.css` — shared site foundations and page styles
+- `src/design-tokens.css` — semantic developer tokens
+- `src/components.js` / `src/components.css` — reusable framework-free component API and styles
+- `examples/` — starter, extended and advanced interactive showcases
+- `documentation/` — setup, API, parity, quality and project status guides
+- `figma/native-component-builder/` — editable native Figma library generator
+- `templates/` — template gallery, analytics dashboard, landing page, CRM, storefront and portfolio starters
+- `scripts/` — static validation and browser smoke tests
 
 ## Project status
 
@@ -60,7 +63,7 @@ OpenDesign Kit is a framework-free design system starter. The repository include
 
 ## Quality checks
 
-Run `python scripts/validate_site.py` for local links, anchors, and duplicate IDs. For browser checks, install Playwright with `npm install --no-save playwright`, install Chromium with `npx playwright install chromium`, start `python -m http.server 4173`, then run `node scripts/e2e-smoke.mjs`. See [quality checks](documentation/quality-checks.md) for scope and limitations.
+Run `python scripts/validate_site.py` for local links, anchors, and duplicate IDs. For browser checks, install Playwright with `npm install --no-save playwright @axe-core/playwright`, install Chromium with `npx playwright install chromium`, start `python -m http.server 4173`, then run `node scripts/e2e-smoke.mjs`. See [quality checks](documentation/quality-checks.md) for scope and limitations.
 
 ## Contributing
 
