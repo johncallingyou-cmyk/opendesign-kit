@@ -10,6 +10,12 @@ const P = {
 };
 const rgb = h => ({r:parseInt(h.slice(1,3),16)/255,g:parseInt(h.slice(3,5),16)/255,b:parseInt(h.slice(5,7),16)/255});
 const paint = h => [{type:"SOLID",color:rgb(h)}];
+// Figma's binding helper returns a new Paint object; keep the variable binding
+// on the paint itself rather than mutating the original paint in place.
+const boundPaint = (hex, variable) => {
+  const solid = paint(hex)[0];
+  return variable ? figma.variables.setBoundVariableForPaint(solid, "color", variable) : solid;
+};
 const safeName = s => s.replace(/[^a-z0-9]+/gi,"-").toLowerCase().replace(/^-|-$/g,"");
 async function label(parent,name,value,size=13,color=P.ink,weight="Regular"){
   const t=figma.createText();t.name=name;t.fontName={family:"Inter",style:weight};
