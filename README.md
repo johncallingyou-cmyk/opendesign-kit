@@ -6,6 +6,8 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 
 ## Explore the project
 
+- **Project roadmap and completion status:** [See the six-phase delivery and remaining external dependencies](documentation/PROJECT-ROADMAP.md)
+
 - **Live demo:** https://johncallingyou-cmyk.github.io/opendesign-kit/
 - **Documentation:** [Browse the guides](documentation/index.html)
 - **Design tokens:** [Customize the visual foundations](documentation/design-tokens.html)
