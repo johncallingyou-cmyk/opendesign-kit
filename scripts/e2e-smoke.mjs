@@ -32,6 +32,13 @@ try{
       await page.locator("#multi-demo select").selectOption(["web","ios"]);if(await page.locator("#multi-demo select option:checked").count()!==2)failures.push(`${viewport.name} advanced components: multi-select did not retain two values`);
       await page.locator("#command-demo button").click();const dialog=page.locator("#command-demo dialog");await dialog.waitFor({state:"visible"});await dialog.locator("button").filter({hasText:"Open components"}).click();if(await dialog.isVisible())failures.push(`${viewport.name} advanced components: command palette did not close after selection`);
       await page.locator("#tree-demo button").filter({hasText:"Colour"}).click();
+      const notificationDemo=page.locator("#notifications-demo");
+      await notificationDemo.locator("summary").click();
+      const unreadBadge=notificationDemo.locator(".odk-notifications__count");
+      if(await unreadBadge.textContent()!=="1")failures.push(`${viewport.name} advanced components: unread notification count should start at one`);
+      await notificationDemo.getByRole("button",{name:/Design review ready/}).click();
+      if(!(await unreadBadge.isHidden()))failures.push(`${viewport.name} advanced components: selecting a notification should clear its unread count`);
+      if(await notificationDemo.locator(".is-unread").count())failures.push(`${viewport.name} advanced components: selected notification still has unread styling`);
       if(!(await page.locator("#sparkline-demo svg[role=img]").count()))failures.push(`${viewport.name} advanced components: sparkline missing accessible name`);
       const axeResults=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
       for(const violation of axeResults.violations)failures.push(`${viewport.name} advanced components: accessibility ${violation.id} (${violation.nodes.length} nodes)`);
