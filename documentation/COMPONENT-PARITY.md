@@ -97,15 +97,15 @@ The native Figma library is available at [OpenDesign Kit — Design System](http
 
 | Layer | Status | Evidence |
 |---|---|---|
-| Developer API | Implemented | 42 framework-free exports in `src/components.js` |
+| Developer API | Implemented | 49 framework-free exports in `src/components.js` |
 | Interactive examples | Implemented | [Component Families](../examples/component-families.html) and [Extended Components](../examples/extended-components.html) |
 | Shared visual tokens | Implemented | [CSS tokens](../src/design-tokens.css) and [component styles](../src/components.css) |
 | Figma native library (linked file) | Partial | 19 documented component/pattern sets across the existing three pages |
-| Figma native library (generator) | Prepared, not run in the linked file | [Native builder](../figma/native-component-builder/README.md) defines 42 component families |
+| Figma native library (generator) | Prepared, not run in the linked file | [Native builder](../figma/native-component-builder/README.md) defines 49 component families |
 | Code Connect | Pending | Requires live Figma node IDs and an available Figma MCP write allowance |
 | CI contract checks | Implemented | `scripts/validate_components.py` plus JavaScript syntax and local-link checks |
 
-The plugin generator is an editable Figma Design plugin, not a remote API shortcut. Run it in a duplicate or new Design file first: it replaces only its own `ODK ·` pages and creates a 42-family component library with two state variants per family. The existing linked library is not silently modified by a GitHub commit.
+The plugin generator is an editable Figma Design plugin, not a remote API shortcut. Run it in a duplicate or new Design file first: it replaces only its own `ODK ·` pages and creates a 49-family component library with two state variants per family. The existing linked library is not silently modified by a GitHub commit.
 
 
 ## Advanced code-side additions
