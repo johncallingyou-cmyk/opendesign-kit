@@ -165,8 +165,9 @@ export function NotificationCenter({items=[],label="Notifications",emptyMessage=
     button.append(el("strong","",{text:item.title}),el("span","",{text:item.message||""}));
     if(item.time)button.append(el("small","",{text:item.time}));
     button.addEventListener("click",()=>{
-      if(unread.delete(item)){li.classList.remove("is-unread");item.read=true;updateCount();}
-      onSelect?.(item);
+      const wasUnread=unread.delete(item);
+      if(wasUnread){li.classList.remove("is-unread");updateCount();}
+      onSelect?.(wasUnread?{...item,read:true}:item);
     });
     li.append(button);list.append(li);
   });
