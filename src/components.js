@@ -74,7 +74,19 @@ export function Popover({label="More information",content="Additional informatio
 export function Tooltip({label,content}={}){return el("span","odk-tooltip",{tabindex:"0",text:label||"More info",title:content||label||"More information"});}
 export function FloatingActionButton({label="Create",icon="+",onClick}={}){const b=Button({label:icon,variant:"primary",ariaLabel:label,onClick});b.classList.add("odk-fab");return b;}
 export function Divider({label}={}){const d=el("div","odk-divider",{role:"separator","aria-orientation":"horizontal"});if(label)d.append(el("span","odk-divider__label",{text:label}));return d;}
-export function Link({label="Learn more",href="#",external=false}={}){return el("a","odk-link",{href,target:external?"_blank":null,rel:external?"noopener noreferrer":null,text:label});}
+function safeLinkHref(href){
+  const value=String(href??"#").trim();
+  if(!value)return "#";
+  try{
+    const parsed=new URL(value,document.baseURI);
+    return ["http:","https:","mailto:","tel:"].includes(parsed.protocol)?value:"#";
+  }catch{return "#";}
+}
+export function Link({label="Learn more",href="#",external=false}={}){
+  const safeHref=safeLinkHref(href);
+  const isExternal=external&&/^https?:/i.test(safeHref);
+  return el("a","odk-link",{href:safeHref,target:isExternal?"_blank":null,rel:isExternal?"noopener noreferrer":null,text:label});
+}
 
 /* Advanced native-control patterns. These stay framework-free and progressively enhanced. */
 export function DatePicker({label="Choose a date",value="",min,max,disabled=false,required=false,onChange}={}){
@@ -140,11 +152,24 @@ export function TreeView({items=[],label="Navigation tree",onSelect}={}){
   build(items,list);root.append(list);return root;
 }
 export function NotificationCenter({items=[],label="Notifications",emptyMessage="You're all caught up",onSelect}={}){
-  const root=el("details","odk-notifications"),summary=el("summary","odk-notifications__trigger"),count=items.filter(item=>!item.read).length;
-  summary.append(el("span","",{text:label}),el("span","odk-notifications__count",{text:String(count),"aria-label":count+" unread"}));
+  const root=el("details","odk-notifications"),summary=el("summary","odk-notifications__trigger");
+  const unread=new Set(items.filter(item=>!item.read));
+  const count=el("span","odk-notifications__count",{text:String(unread.size),"aria-label":unread.size+" unread",hidden:unread.size===0});
+  const updateCount=()=>{count.textContent=String(unread.size);count.setAttribute("aria-label",unread.size+" unread");count.hidden=unread.size===0;};
+  summary.append(el("span","",{text:label}),count);
   const panel=el("div","odk-notifications__panel"),heading=el("strong","",{text:"Recent activity"}),list=el("ul","");
   if(!items.length)list.append(el("li","odk-notifications__empty",{text:emptyMessage}));
-  items.forEach(item=>{const li=el("li",item.read?"odk-notifications__item":"odk-notifications__item is-unread");const button=el("button","",{type:"button"});button.append(el("strong","",{text:item.title}),el("span","",{text:item.message||""}));if(item.time)button.append(el("small","",{text:item.time}));button.addEventListener("click",()=>onSelect?.(item));li.append(button);list.append(li);});
+  items.forEach(item=>{
+    const li=el("li",item.read?"odk-notifications__item":"odk-notifications__item is-unread");
+    const button=el("button","",{type:"button"});
+    button.append(el("strong","",{text:item.title}),el("span","",{text:item.message||""}));
+    if(item.time)button.append(el("small","",{text:item.time}));
+    button.addEventListener("click",()=>{
+      if(unread.delete(item)){li.classList.remove("is-unread");item.read=true;updateCount();}
+      onSelect?.(item);
+    });
+    li.append(button);list.append(li);
+  });
   panel.append(heading,list);root.append(summary,panel);return root;
 }
 export function Sparkline({values=[],label="Trend",width=160,height=44}={}){
