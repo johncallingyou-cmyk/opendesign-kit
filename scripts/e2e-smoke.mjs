@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
 const base=process.env.SITE_URL||"http://127.0.0.1:4173";
 const routes=["/","/examples/components.html","/examples/extended-components.html","/examples/component-families.html","/examples/advanced-components.html","/documentation/index.html","/documentation/design-tokens.html","/designers/index.html","/motion/index.html","/templates/index.html","/templates/dashboard/index.html","/templates/landing-page/index.html","/templates/ecommerce/index.html","/templates/portfolio/index.html","/templates/crm/index.html"];
-const viewports=[{name:"desktop",width:1440,height:1000},{name:"mobile",width:390,height:844}];
+const viewports=[{name:"desktop",width:1440,height:1000},{name:"tablet",width:768,height:1024},{name:"mobile",width:390,height:844},{name:"small-mobile",width:360,height:800}];
 const failures=[];
 await mkdir("test-results",{recursive:true});
 const browser=await chromium.launch({headless:true});
@@ -26,6 +26,16 @@ try{
    if(assetErrors.length)failures.push(`${viewport.name} ${route}: failed same-origin assets: ${assetErrors.join("; ")}`);
    const toggle=page.locator("[data-theme-toggle]").first();
    if(await toggle.count()){const before=await page.locator("html").getAttribute("data-theme");await toggle.click();const after=await page.locator("html").getAttribute("data-theme");const pressed=await toggle.getAttribute("aria-pressed");if(after===before||pressed!==String(after==="dark"))failures.push(`${viewport.name} ${route}: theme toggle did not switch theme state consistently`);}
+   if(route==="/"){
+    const groups=[".kit-header > .kit-brand, .kit-header > .kit-nav, .kit-header > .kit-header-actions",".hero-copy .actions > *",".sample-bottom > *"];
+    for(const selector of groups){
+     const boxes=await page.locator(selector).evaluateAll(nodes=>nodes.filter(node=>{const r=node.getBoundingClientRect();const s=getComputedStyle(node);return r.width>0&&r.height>0&&s.display!=="none"}).map(node=>{const r=node.getBoundingClientRect();return {name:node.className||node.tagName,left:r.left,right:r.right,top:r.top,bottom:r.bottom}}));
+     for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){
+      const a=boxes[i],b=boxes[j],overlapX=Math.min(a.right,b.right)-Math.max(a.left,b.left),overlapY=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+      if(overlapX>2&&overlapY>2)failures.push(`${viewport.name} homepage: overlapping controls in ${selector}: ${a.name} and ${b.name}`);
+     }
+    }
+   }
    if(route==="/examples/advanced-components.html"){
       const combo=page.locator("#combobox-demo input");await combo.fill("react");await page.locator("#combobox-demo .odk-combobox__option").filter({hasText:"React"}).click();if(await combo.inputValue()!=="React")failures.push(`${viewport.name} advanced components: combobox selection failed`);
       await page.locator("#date-demo input").fill("2027-01-15");
