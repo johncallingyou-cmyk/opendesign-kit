@@ -8,7 +8,9 @@ OpenDesign Kit is an early-stage project for exploring practical, accessible UI 
 
 - **Project roadmap and completion status:** [See the six-phase delivery and remaining external dependencies](documentation/PROJECT-ROADMAP.md)
 
-- **Live demo:** https://johncallingyou-cmyk.github.io/opendesign-kit/\n- **Live design studio:** [Tune accent colour, radius and responsive preview](https://johncallingyou-cmyk.github.io/opendesign-kit/#studio)\n- **Searchable component catalogue:** [Find a component or pattern](https://johncallingyou-cmyk.github.io/opendesign-kit/examples/extended-components.html)
+- **Live demo:** https://johncallingyou-cmyk.github.io/opendesign-kit/
+- **Live design studio:** [Tune accent colour, radius and responsive preview](https://johncallingyou-cmyk.github.io/opendesign-kit/#studio)
+- **Searchable component catalogue:** [Find a component or pattern](https://johncallingyou-cmyk.github.io/opendesign-kit/examples/extended-components.html)
 - **Documentation:** [Browse the guides](documentation/index.html)
 - **Design tokens:** [Customize the visual foundations](documentation/design-tokens.html)
 - **Getting started:** [Set up and use the library](documentation/getting-started.md)
