@@ -41,7 +41,7 @@ try{
       if(await notificationDemo.locator(".is-unread").count())failures.push(`${viewport.name} advanced components: selected notification still has unread styling`);
       if(!(await page.locator("#sparkline-demo svg[role=img]").count()))failures.push(`${viewport.name} advanced components: sparkline missing accessible name`);
       const axeResults=await new AxeBuilder({page}).withTags(["wcag2a","wcag2aa","wcag21a","wcag21aa"]).analyze();
-      for(const violation of axeResults.violations)failures.push(`${viewport.name} advanced components: accessibility ${violation.id} (${violation.nodes.length} nodes)`);
+      for(const violation of axeResults.violations){const details=violation.nodes.map(node=>node.target.join(" ")+" — "+(node.failureSummary||"contrast check failed").replace(/\s+/g," ").slice(0,240)).join(" | ");failures.push(`${viewport.name} advanced components: accessibility ${violation.id} (${violation.nodes.length} nodes): ${details}`);}
     }
     if(failures.some(item=>item.startsWith(`${viewport.name} ${route}:`))){const safe=route.replaceAll("/","_").replaceAll(".","-")||"home";await page.screenshot({path:`test-results/${viewport.name}${safe}.png`,fullPage:true}).catch(()=>{});}
    await page.close();

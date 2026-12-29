@@ -38,3 +38,24 @@
   --odk-focus-ring-width: 2px;
   --odk-focus-ring-offset: 2px;
 }
+
+
+/* Keep the component API in sync with the site theme when dark mode is enabled. */
+:root[data-theme="dark"] {
+  --odk-color-brand-primary: #a5a0ff;
+  --odk-color-brand-primary-hover: #c3bfff;
+  --odk-color-brand-primary-subtle: #292747;
+  --odk-color-text-primary: #edf1fb;
+  --odk-color-text-secondary: #a4aec3;
+  --odk-color-border-default: #30394b;
+  --odk-color-surface-canvas: #101522;
+  --odk-color-surface-default: #171d2b;
+  --odk-color-status-success: #4ade80;
+  --odk-color-status-success-subtle: #123528;
+  --odk-color-status-warning: #fbbf24;
+  --odk-color-status-warning-subtle: #3b2c12;
+  --odk-color-status-danger: #f87171;
+  --odk-color-status-danger-subtle: #3d1f2a;
+  --odk-color-status-info: #7dd3fc;
+  --odk-color-status-info-subtle: #122f43;
+}

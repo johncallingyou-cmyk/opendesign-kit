@@ -1,6 +1,6 @@
 # OpenDesign Kit — delivery roadmap
 
-Last updated: 27 December 2026
+Last updated: 29 December 2026
 
 This page records implementation status separately from items that still require external Figma access or manual review.
 
@@ -9,11 +9,18 @@ This page records implementation status separately from items that still require
 | Phase | Scope | Status | Evidence |
 |---|---|---|---|
 | 1. Foundation and quality | Static checks, browser checks, responsive and interaction smoke tests | Implemented | `scripts/validate_site.py`, `scripts/validate_components.py`, Playwright CI |
-| 2. Visual experience | Homepage hierarchy, clearer navigation, design-to-code entry points | Implemented | `index.html`, shared responsive styles |
+| 2. Visual experience | Homepage redesign, interactive token studio, live responsive preview, navigation and motion polish | Implemented in repository | `index.html`, `src/home-lab.js`, shared responsive styles |
 | 3. Component expansion | Advanced reusable controls and patterns | Implemented in code | 49 framework-free exports; advanced showcase |
 | 4. Figma parity | Native components, shared tokens, variants and Code Connect | Partial | Repository generator defines 49 families; the linked Figma file has not been updated to all 49 and Code Connect remains pending |
 | 5. Templates | Reusable product and website starters | Implemented | Landing page, analytics dashboard, CRM workspace, storefront and creative portfolio |
 | 6. Release quality | CI, browser automation, accessibility checks and regression safety net | Implemented with scope limits | Desktop/mobile Playwright checks and axe scan on advanced component showcase |
+
+## Latest experience improvements
+
+- Homepage now opens with a clearer design-to-code proposition and a live studio for accent colour, corner radius and desktop/mobile preview.
+- Token values can be copied as CSS custom properties; the studio provides local feedback and does not silently edit project files.
+- Component catalogue includes instant search across patterns and examples, with a keyboard shortcut (`/`) and Escape-to-clear behaviour.
+- Motion remains progressive and respects the operating-system reduced-motion preference.
 
 ## What is included
 
