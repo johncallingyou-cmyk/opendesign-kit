@@ -8,7 +8,7 @@ It generates:
 
 The plugin only replaces pages whose names begin with `ODK ·`; it leaves all other pages alone. Rerunning is safe for its generated pages. It reuses matching OpenDesign Kit variables and updates their values/scopes.
 
-## Existing native Figma file\n\nThe linked [OpenDesign Kit — Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf) contains three editable pages and the existing component/pattern sets listed in the parity specification. The 42-family generator below is prepared in code but has not been run into that linked file.\n\n## Run in Figma
+## Existing native Figma file\n\nThe linked [OpenDesign Kit — Design System](https://www.figma.com/design/9xLQbO0tpwCHiXLN8obQnf) contains three editable pages and the existing component/pattern sets listed in the parity specification. The 49-family generator below is prepared in code but has not been run into that linked file.\n\n## Run in Figma
 
 1. Download this repository or open the `figma/native-component-builder` folder locally.
 2. Open the Figma desktop app and a Figma Design file where you want the library.
