@@ -2,7 +2,12 @@
 
 Notable project changes are documented here.
 
-## Unreleased\n\n- Redesigned the homepage around a live design-system studio with colour, radius, and responsive preview controls.\n- Added copyable CSS token output and clearer paths for designers and developers.\n- Added instant component catalogue search with keyboard shortcut and empty-state feedback.\n- Refined responsive layouts, interaction states, and reduced-motion-aware animation.
+## Unreleased
+
+- Redesigned the homepage around a live design-system studio with colour, radius, and responsive preview controls.
+- Added copyable CSS token output and clearer paths for designers and developers.
+- Added instant component catalogue search with keyboard shortcut and empty-state feedback.
+- Refined responsive layouts, interaction states, and reduced-motion-aware animation.
 
 - Expanded design tokens for typography, focus, semantic states, shape, and elevation.
 - Improved responsive navigation and form-control foundations.
