@@ -15,7 +15,14 @@ This page records implementation status separately from items that still require
 | 5. Templates | Reusable product and website starters | Implemented | Landing page, analytics dashboard, CRM workspace, storefront and creative portfolio |
 | 6. Release quality | CI, browser automation, accessibility checks and regression safety net | Implemented with scope limits | Desktop/mobile Playwright checks and axe scan on advanced component showcase |
 
-## Latest experience improvements\n\n- Homepage now opens with a clearer design-to-code proposition and a live studio for accent colour, corner radius and desktop/mobile preview.\n- Token values can be copied as CSS custom properties; the studio provides local feedback and does not silently edit project files.\n- Component catalogue includes instant search across patterns and examples, with a keyboard shortcut (`/`) and Escape-to-clear behaviour.\n- Motion remains progressive and respects the operating-system reduced-motion preference.\n\n## What is included
+## Latest experience improvements
+
+- Homepage now opens with a clearer design-to-code proposition and a live studio for accent colour, corner radius and desktop/mobile preview.
+- Token values can be copied as CSS custom properties; the studio provides local feedback and does not silently edit project files.
+- Component catalogue includes instant search across patterns and examples, with a keyboard shortcut (`/`) and Escape-to-clear behaviour.
+- Motion remains progressive and respects the operating-system reduced-motion preference.
+
+## What is included
 
 - 49 framework-free JavaScript component exports.
 - Shared CSS tokens and component styles.
